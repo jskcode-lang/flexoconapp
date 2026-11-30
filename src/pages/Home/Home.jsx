@@ -25,30 +25,8 @@ const asset = (path) => {
   return base + clean;
 };
 
-/* ── Single Hero Background Image ── */
+/* ── Hero Background Image ── */
 const HERO_BG_IMAGE = asset("assets/home_page_background.png");
-
-/* ── Floating Product Images (Changes every 6.5 seconds) ── */
-const HERO_PRODUCT_IMAGES = [
-  {
-    src: asset("assets/non_metallic_expansion.png"),
-    alt: "Non Metallic Expansion Joints",
-  },
-  {
-    src: asset("assets/metallic_expansion_joints_bellows.png"),
-    alt: "Metallic Expansion Joints",
-  },
-  {
-    src: asset("assets/rubber_expansion.png"),
-    alt: "Rubber Expansion Joints",
-  },
-  { src: asset("assets/resilient_coupling.png"), alt: "Resilient Coupling" },
-  { src: asset("assets/geared_coupling.png"), alt: "Geared Coupling" },
-  {
-    src: asset("assets/tyre_flexible_coupling.png"),
-    alt: "Pin Bush & Tyre Coupling",
-  },
-];
 
 /* ── InView Hook ── */
 const useInView = (opts = {}) => {
@@ -72,7 +50,7 @@ const useInView = (opts = {}) => {
   return [ref, visible];
 };
 
-/* ── Reveal ── */
+/* ── Reveal Component ── */
 const Reveal = ({ children, dir = "up", delay = 0, className = "" }) => {
   const [ref, vis] = useInView();
   const d = {
@@ -137,6 +115,8 @@ const Counter = ({ number, suffix = "", label, icon }) => {
 const couplingProducts = [
   {
     title: "Pinbush Coupling",
+    tabName: "Pin Bush",
+    subtext: "Heavy-duty power transmission & dampening",
     desc: "Robust coupling for reliable power transmission and heavy-duty industrial setups.",
     image: asset("assets/pinbush_coupling.png"),
     link: "/products/mechanical-power-transmission/pin-bush-tyre-coupling",
@@ -145,6 +125,8 @@ const couplingProducts = [
   },
   {
     title: "Geared Coupling",
+    tabName: "Geared",
+    subtext: "Crown gear teeth with ±1.5° angular capacity",
     desc: "Crown gear teeth coupling with ±1.5° angular misalignment capacity.",
     image: asset("assets/geared_coupling.png"),
     link: "/products/mechanical-power-transmission/geared-coupling",
@@ -153,6 +135,8 @@ const couplingProducts = [
   },
   {
     title: "Grid Spring Resilient Coupling",
+    tabName: "Resilient",
+    subtext: "Grid spring coupling with 80% shock damping",
     desc: "Grid spring coupling with 80% shock damping — all-metal durable construction.",
     image: asset("assets/resilient_coupling.png"),
     link: "/products/mechanical-power-transmission/resilient-coupling",
@@ -161,6 +145,8 @@ const couplingProducts = [
   },
   {
     title: "Tyre Coupling",
+    tabName: "Tyre",
+    subtext: "Flexible rubber tyre for superior shock absorption",
     desc: "Highly flexible rubber tyre coupling for superior shock absorption and shaft misalignment compensation.",
     image: asset("assets/tyre_flexible_coupling.png"),
     link: "/products/mechanical-power-transmission/pin-bush-tyre-coupling",
@@ -172,6 +158,8 @@ const couplingProducts = [
 const expansionJointProducts = [
   {
     title: "Metallic Expansion Joints & Bellows",
+    tabName: "Metallic Bellows",
+    subtext: "EJMA standard SS 304/316/321 for high pressure",
     desc: "EJMA standard SS 304/316/321 bellows engineered for high pressure piping systems.",
     image: asset("assets/metallic_expansion_joints_bellows.png"),
     link: "/products/expansion-joints/metallic",
@@ -180,6 +168,8 @@ const expansionJointProducts = [
   },
   {
     title: "Non Metallic Expansion Joints",
+    tabName: "Non-Metallic",
+    subtext: "Fabric joints resistant up to 1400°C",
     desc: "Fabric joints for high temp ducts, ESP, and industrial fans — temperature resistant up to 1400°C.",
     image: asset("assets/non_metallic_expansion.png"),
     link: "/products/expansion-joints/non-metallic",
@@ -188,6 +178,8 @@ const expansionJointProducts = [
   },
   {
     title: "Rubber Expansion Joints",
+    tabName: "Rubber Joints",
+    subtext: "Absorbs pipe movement, thermal vibration & noise",
     desc: "Flexible elastomer joints that absorb pipe movement, thermal vibration, and acoustic noise.",
     image: asset("assets/rubber_expansion.png"),
     link: "/products/expansion-joints/rubber",
@@ -196,6 +188,10 @@ const expansionJointProducts = [
   },
 ];
 
+/* ── Combined 7 Hero Products ── */
+const HERO_PRODUCTS = [...couplingProducts, ...expansionJointProducts];
+
+/* ── Client Logos ── */
 const clientLogos = [
   asset("assets/oswal.png"),
   asset("assets/part_1.png"),
@@ -268,22 +264,26 @@ const ScrollProgress = () => {
    MAIN COMPONENT
 ══════════════════════════════════════════ */
 const Home = () => {
-  const [heroProductIndex, setHeroProductIndex] = useState(0);
+  const [activeHeroTab, setActiveHeroTab] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  // Cycle floating product image every 6.5 seconds
+  // Auto cycle tabs every 6 seconds if not hovered
   useEffect(() => {
-    const iv = setInterval(() => {
-      setHeroProductIndex((prev) => (prev + 1) % HERO_PRODUCT_IMAGES.length);
-    }, 6500);
-    return () => clearInterval(iv);
-  }, []);
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setActiveHeroTab((prev) => (prev + 1) % HERO_PRODUCTS.length);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
+  const activeProduct = HERO_PRODUCTS[activeHeroTab];
 
   return (
     <div className="hm">
       <ScrollProgress />
 
       {/* ═══════════════════════════════════════════════════════
-          HERO SECTION (Single Zooming BG + Flexbox + Auto-Changing Floating Product)
+          HERO SECTION (Interactive 7-Product Tab Showcase)
       ═══════════════════════════════════════════════════════ */}
       <section className="hm__hero">
         <div className="hm__hero-bg">
@@ -309,6 +309,7 @@ const Home = () => {
 
         <div className="hm__wrap hm__hero-container">
           <div className="hm__hero-row">
+            {/* Left Content */}
             <div className="hm__hero-left">
               <div className="hm__hero-badge hm__ha hm__ha--1">
                 <span className="hm__hero-badge-dot" />
@@ -326,40 +327,86 @@ const Home = () => {
                 <strong>Mechanical Power Transmission Couplings</strong> —
                 backed by 25+ years of engineering expertise.
               </p>
-            </div>
 
-            <div className="hm__hero-right hm__ha hm__ha--3">
-              <div className="hm__hero-float-stage">
-                {HERO_PRODUCT_IMAGES.map((prod, idx) => (
-                  <div
-                    key={idx}
-                    className={`hm__hero-prod-slide ${
-                      idx === heroProductIndex
-                        ? "hm__hero-prod-slide--active"
-                        : ""
-                    }`}
-                  >
-                    <img
-                      src={prod.src}
-                      alt={prod.alt}
-                      className="hm__hero-float-img"
-                      loading={idx === 0 ? "eager" : "lazy"}
-                    />
-                  </div>
-                ))}
+              <div className="hm__hero-btns hm__ha hm__ha--4">
+                <Link to="/products" className="hm__btn hm__btn--fill">
+                  <span>Explore Products</span>
+                  <FaArrowRight />
+                </Link>
+                <Link to="/contact" className="hm__btn hm__btn--ghost">
+                  <FaPhoneAlt />
+                  <span>Contact Us</span>
+                </Link>
               </div>
             </div>
-          </div>
 
-          <div className="hm__hero-btns hm__ha hm__ha--4">
-            <Link to="/products" className="hm__btn hm__btn--fill">
-              <span>Explore Products</span>
-              <FaArrowRight />
-            </Link>
-            <Link to="/contact" className="hm__btn hm__btn--ghost">
-              <FaPhoneAlt />
-              <span>Contact Us</span>
-            </Link>
+            {/* Right Showcase: Interactive Floating Products + Text Card + Tabs */}
+            <div
+              className="hm__hero-right hm__ha hm__ha--3"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+            >
+              <div className="hm__hero-showcase">
+                {/* Floating Product Image Area */}
+                <div className="hm__hero-float-stage">
+                  {HERO_PRODUCTS.map((prod, idx) => (
+                    <Link
+                      to={prod.link}
+                      key={idx}
+                      className={`hm__hero-prod-slide ${
+                        idx === activeHeroTab
+                          ? "hm__hero-prod-slide--active"
+                          : ""
+                      }`}
+                      aria-hidden={idx !== activeHeroTab}
+                    >
+                      <img
+                        src={prod.image}
+                        alt={prod.title}
+                        className="hm__hero-float-img"
+                        loading={idx === 0 ? "eager" : "lazy"}
+                      />
+                    </Link>
+                  ))}
+                </div>
+
+                {/* Floating Info Badge below product (Attachment Style) */}
+                <div className="hm__hero-info-badge">
+                  <div className="hm__hero-info-accent" />
+                  <div className="hm__hero-info-text">
+                    <h4 className="hm__hero-info-title">
+                      {activeProduct.title}
+                    </h4>
+                    <p className="hm__hero-info-sub">
+                      {activeProduct.subtext || activeProduct.desc}
+                    </p>
+                  </div>
+                  <Link
+                    to={activeProduct.link}
+                    className="hm__hero-info-arrow"
+                    title="View Product"
+                  >
+                    <FaChevronRight />
+                  </Link>
+                </div>
+
+                {/* 7 Product Tabs */}
+                <div className="hm__hero-tabs">
+                  {HERO_PRODUCTS.map((prod, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      className={`hm__hero-tab ${
+                        idx === activeHeroTab ? "hm__hero-tab--active" : ""
+                      }`}
+                      onClick={() => setActiveHeroTab(idx)}
+                    >
+                      {prod.tabName}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -386,7 +433,7 @@ const Home = () => {
             </div>
           </Reveal>
 
-          {/* ── Category 1: Couplings ── */}
+          {/* Category 1: Couplings */}
           <div className="hm__prod-category-block">
             <Reveal dir="up">
               <div className="hm__prod-cat-head">
@@ -394,7 +441,7 @@ const Home = () => {
                   <FaCog />
                   <span>Category 01</span>
                 </div>
-                <h3 className="hm__prod-cat-title">Couplings </h3>
+                <h3 className="hm__prod-cat-title">Couplings</h3>
                 <p className="hm__prod-cat-sub">
                   Mechanical power transmission couplings engineered for smooth
                   torque transfer, shock dampening, and shaft alignment.
@@ -431,10 +478,10 @@ const Home = () => {
             </div>
           </div>
 
-          {/* ── Subtle Divider Between Product Categories ── */}
+          {/* Divider */}
           <div className="hm__prod-divider" aria-hidden="true" />
 
-          {/* ── Category 2: Expansion Joints ── */}
+          {/* Category 2: Expansion Joints */}
           <div className="hm__prod-category-block">
             <Reveal dir="up">
               <div className="hm__prod-cat-head">

@@ -17,6 +17,7 @@
     --hm-gold: #f59e0b;
     --hm-gold-light: #fcd34d;
     --hm-gold-glow: rgba(245, 158, 11, 0.35);
+    --hm-red-accent: #ef4444;
 
     --hm-card: #081525;
     --hm-card-border: rgba(255, 255, 255, 0.06);
@@ -314,7 +315,7 @@
     justify-content: center;
     overflow: hidden;
     background: var(--hm-navy);
-    padding: 6rem 0 4rem;
+    padding: 6.5rem 0 4.5rem;
     font-family: "Poppins", sans-serif;
 }
 
@@ -351,9 +352,9 @@
     inset: 0;
     z-index: 1;
     background: linear-gradient(115deg,
-            rgba(2, 11, 24, 0.9) 0%,
-            rgba(7, 22, 40, 0.72) 50%,
-            rgba(2, 11, 24, 0.78) 100%);
+            rgba(2, 11, 24, 0.92) 0%,
+            rgba(7, 22, 40, 0.78) 50%,
+            rgba(2, 11, 24, 0.88) 100%);
 }
 
 .hm__hero-overlay-bottom {
@@ -363,7 +364,7 @@
     right: 0;
     height: 30%;
     z-index: 2;
-    background: linear-gradient(to top, rgba(2, 11, 24, 0.85), transparent);
+    background: linear-gradient(to top, rgba(2, 11, 24, 0.9), transparent);
 }
 
 .hm__hero-grain {
@@ -485,28 +486,43 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 3rem;
+    gap: 3.5rem;
     width: 100%;
 }
 
 .hm__hero-left {
-    flex: 1 1 54%;
-    max-width: 640px;
+    flex: 1 1 50%;
+    max-width: 580px;
     text-align: left;
 }
 
 .hm__hero-right {
-    flex: 1 1 46%;
+    flex: 1 1 50%;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+/* ── Interactive Hero Showcase (Stage + Info Badge + Tabs) ── */
+.hm__hero-showcase {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(8, 21, 37, 0.45);
+    border: 1px solid rgba(66, 165, 245, 0.15);
+    border-radius: var(--hm-radius-lg);
+    padding: 1.8rem 1.6rem 1.4rem;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
 .hm__hero-float-stage {
     position: relative;
     width: 100%;
-    height: 430px;
-    max-height: 54vh;
+    height: 290px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -521,25 +537,31 @@
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transform: scale(0.86) translateY(16px);
-    transition: opacity 0.95s var(--hm-ease), transform 0.95s var(--hm-ease);
+    transform: scale(0.88) translateY(12px);
+    transition: opacity 0.65s var(--hm-ease), transform 0.65s var(--hm-ease);
     pointer-events: none;
-    will-change: opacity, transform;
+    text-decoration: none;
 }
 
 .hm__hero-prod-slide--active {
     opacity: 1;
     transform: scale(1) translateY(0);
+    pointer-events: auto;
     z-index: 2;
 }
 
 .hm__hero-float-img {
-    max-width: 90%;
-    max-height: 100%;
+    max-width: 82%;
+    max-height: 92%;
     width: auto;
     height: auto;
     object-fit: contain;
-    filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.65));
+    transition: transform 0.45s var(--hm-ease);
+}
+
+.hm__hero-prod-slide:hover .hm__hero-float-img {
+    transform: scale(1.05);
 }
 
 @keyframes hmNtFloat {
@@ -550,10 +572,127 @@
     }
 
     50% {
-        transform: translateY(-16px);
+        transform: translateY(-12px);
     }
 }
 
+/* ── Floating Info Badge below product (Attachment look) ── */
+.hm__hero-info-badge {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 0.75rem 1.1rem;
+    margin: 0.6rem 0 1.2rem;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    animation: hmHeroIn 0.5s var(--hm-ease);
+    transition: transform 0.3s var(--hm-ease);
+}
+
+.hm__hero-info-badge:hover {
+    transform: translateY(-2px);
+}
+
+.hm__hero-info-accent {
+    width: 4px;
+    height: 38px;
+    background: var(--hm-red-accent);
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.hm__hero-info-text {
+    flex: 1;
+    text-align: left;
+}
+
+.hm__hero-info-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 2px 0;
+    line-height: 1.25;
+}
+
+.hm__hero-info-sub {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.35;
+}
+
+.hm__hero-info-arrow {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: all 0.3s;
+}
+
+.hm__hero-info-arrow:hover {
+    background: var(--hm-blue-mid);
+    color: #fff;
+    transform: translateX(2px);
+}
+
+/* ── 7 Product Tabs ── */
+.hm__hero-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.hm__hero-tab {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.38rem 0.85rem;
+    border-radius: 50px;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s var(--hm-ease);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.hm__hero-tab:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    border-color: rgba(66, 165, 245, 0.4);
+    transform: translateY(-2px);
+}
+
+.hm__hero-tab--active {
+    background: #ffffff;
+    color: #0b192c;
+    font-weight: 700;
+    border-color: #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+.hm__hero-tab--active:hover {
+    background: #ffffff;
+    color: #0b192c;
+}
+
+/* ── Text Animations ── */
 .hm__ha {
     opacity: 0;
     animation: hmHeroIn 1s var(--hm-ease) forwards;
@@ -617,7 +756,7 @@
 }
 
 .hm__hero-h1 {
-    font-size: clamp(2.4rem, 4.2vw, 3.7rem);
+    font-size: clamp(2.3rem, 4vw, 3.6rem);
     font-weight: 800;
     color: #ffffff;
     line-height: 1.12;
@@ -653,11 +792,11 @@
 }
 
 .hm__hero-p {
-    font-size: 1.02rem;
+    font-size: 0.98rem;
     font-weight: 300;
     color: rgba(255, 255, 255, 0.85);
     line-height: 1.8;
-    margin: 0;
+    margin: 0 0 2.2rem 0;
     max-width: 560px;
 }
 
@@ -669,11 +808,9 @@
 .hm__hero-btns {
     display: flex;
     gap: 1.15rem;
-    justify-content: center;
     align-items: center;
     flex-wrap: wrap;
     width: 100%;
-    margin-top: 2.8rem;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -681,7 +818,7 @@
 ═══════════════════════════════════════════════════════════════ */
 .hm__products {
     padding: 6rem 0 5.5rem;
-    background: var(--hm-navy-2);
+    background: #f7f9fc;
     position: relative;
     overflow: hidden;
 }
@@ -690,11 +827,30 @@
     position: absolute;
     inset: 0;
     background-image: radial-gradient(circle,
-            rgba(66, 165, 245, 0.06) 1px,
+            rgba(21, 101, 192, 0.08) 1px,
             transparent 1px);
     background-size: 32px 32px;
     pointer-events: none;
     z-index: 0;
+}
+
+.hm .hm__products .hm__tag {
+    background: rgba(21, 101, 192, 0.08);
+    color: var(--hm-blue);
+    border-color: rgba(21, 101, 192, 0.2);
+}
+
+.hm .hm__products .hm__tag-dot {
+    background: var(--hm-blue);
+    box-shadow: 0 0 8px rgba(21, 101, 192, 0.6);
+}
+
+.hm .hm__products .hm__h2 {
+    color: #0f172a;
+}
+
+.hm .hm__products .hm__sub {
+    color: #475569;
 }
 
 /* Product Category Block */
@@ -712,10 +868,10 @@
     align-items: center;
     gap: 6px;
     padding: 0.32rem 0.95rem;
-    background: rgba(21, 101, 192, 0.12);
-    border: 1px solid rgba(66, 165, 245, 0.2);
+    background: rgba(21, 101, 192, 0.08);
+    border: 1px solid rgba(21, 101, 192, 0.22);
     border-radius: 20px;
-    color: var(--hm-blue-light);
+    color: var(--hm-blue);
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -731,13 +887,13 @@
 .hm__prod-cat-title {
     font-size: 1.75rem;
     font-weight: 800;
-    color: var(--hm-white);
+    color: #0f172a;
     margin-bottom: 0.45rem;
     letter-spacing: -0.3px;
 }
 
 .hm__prod-cat-title-accent {
-    background: linear-gradient(135deg, var(--hm-blue-light), var(--hm-gold));
+    background: linear-gradient(135deg, var(--hm-blue), var(--hm-gold));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -746,7 +902,7 @@
 .hm__prod-cat-sub {
     font-size: 0.83rem;
     font-weight: 300;
-    color: var(--hm-text-muted);
+    color: #64748b;
     max-width: 620px;
     margin: 0 auto;
     line-height: 1.7;
@@ -760,9 +916,9 @@
     margin: 4rem auto 4.5rem;
     background: linear-gradient(90deg,
             transparent 0%,
-            rgba(66, 165, 245, 0.25) 30%,
-            rgba(245, 158, 11, 0.35) 50%,
-            rgba(66, 165, 245, 0.25) 70%,
+            rgba(21, 101, 192, 0.18) 30%,
+            rgba(245, 158, 11, 0.3) 50%,
+            rgba(21, 101, 192, 0.18) 70%,
             transparent 100%);
 }
 
@@ -786,10 +942,11 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    background: var(--hm-card);
+    background: #ffffff;
     border-radius: var(--hm-radius);
     overflow: hidden;
-    border: 1px solid var(--hm-card-border);
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     text-decoration: none;
     transition: transform 0.5s var(--hm-ease), box-shadow 0.5s var(--hm-ease),
         border-color 0.4s;
@@ -819,9 +976,9 @@
 
 .hm__prod-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(66, 165, 245, 0.25);
-    border-color: rgba(66, 165, 245, 0.2);
+    box-shadow: 0 20px 50px rgba(21, 101, 192, 0.15),
+        0 0 0 1px rgba(21, 101, 192, 0.2);
+    border-color: rgba(21, 101, 192, 0.25);
 }
 
 .hm__prod-img {
@@ -829,7 +986,7 @@
     width: 100%;
     height: 215px;
     overflow: hidden;
-    background: var(--hm-navy-4);
+    background: #eef2f7;
 }
 
 .hm__prod-img img {
@@ -840,12 +997,11 @@
     padding: 14px;
     box-sizing: border-box;
     transition: transform 0.8s var(--hm-ease);
-    filter: brightness(0.95);
+    filter: brightness(1);
 }
 
 .hm__prod-card:hover .hm__prod-img img {
     transform: scale(1.12);
-    filter: brightness(1);
 }
 
 .hm__prod-img-ov {
@@ -892,13 +1048,13 @@
     width: 38px;
     height: 38px;
     border-radius: 12px;
-    background: rgba(5, 20, 40, 0.8);
-    color: var(--hm-blue-light);
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--hm-blue);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 0.85rem;
-    border: 1px solid rgba(66, 165, 245, 0.2);
+    border: 1px solid rgba(21, 101, 192, 0.2);
     backdrop-filter: blur(8px);
     transition: all 0.4s var(--hm-ease-spring);
     z-index: 2;
@@ -937,20 +1093,20 @@
 .hm__prod-title {
     font-size: 0.92rem;
     font-weight: 700;
-    color: var(--hm-white);
+    color: #0f172a;
     margin-bottom: 0.5rem;
     transition: color 0.35s;
     line-height: 1.35;
 }
 
 .hm__prod-card:hover .hm__prod-title {
-    color: var(--hm-blue-light);
+    color: var(--hm-blue);
 }
 
 .hm__prod-desc {
     font-size: 0.75rem;
     font-weight: 300;
-    color: var(--hm-text-muted);
+    color: #64748b;
     line-height: 1.7;
     margin-bottom: 1.25rem;
     flex: 1;
@@ -962,7 +1118,7 @@
     gap: 5px;
     font-size: 0.73rem;
     font-weight: 700;
-    color: var(--hm-blue-light);
+    color: var(--hm-blue);
     transition: gap 0.35s;
     letter-spacing: 0.05em;
 }
@@ -1324,7 +1480,7 @@
 ═══════════════════════════════════════════════════════════════ */
 .hm__counters {
     padding: 5rem 0;
-    background: var(--hm-navy);
+    background: #ffffff;
     position: relative;
     overflow: hidden;
 }
@@ -1332,9 +1488,9 @@
 .hm__counters-overlay {
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(rgba(66, 165, 245, 0.03) 1px,
+    background-image: linear-gradient(rgba(21, 101, 192, 0.04) 1px,
             transparent 1px),
-        linear-gradient(90deg, rgba(66, 165, 245, 0.03) 1px, transparent 1px);
+        linear-gradient(90deg, rgba(21, 101, 192, 0.04) 1px, transparent 1px);
     background-size: 50px 50px;
     pointer-events: none;
 }
@@ -1355,7 +1511,7 @@
 .hm__cshape--1 {
     width: 320px;
     height: 320px;
-    background: rgba(21, 101, 192, 0.4);
+    background: rgba(21, 101, 192, 0.12);
     top: -80px;
     left: -80px;
     animation: hmFloat 18s ease-in-out infinite;
@@ -1364,7 +1520,7 @@
 .hm__cshape--2 {
     width: 380px;
     height: 380px;
-    background: rgba(245, 158, 11, 0.12);
+    background: rgba(245, 158, 11, 0.08);
     bottom: -100px;
     right: -100px;
     animation: hmFloat 22s ease-in-out infinite reverse;
@@ -1373,7 +1529,7 @@
 .hm__cshape--3 {
     width: 250px;
     height: 250px;
-    background: rgba(66, 165, 245, 0.12);
+    background: rgba(66, 165, 245, 0.08);
     top: 30%;
     left: 45%;
     animation: hmFloat 14s ease-in-out infinite;
@@ -1392,8 +1548,9 @@
     text-align: center;
     padding: 2rem 1.5rem;
     border-radius: var(--hm-radius);
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     transition: all 0.5s var(--hm-ease);
     position: relative;
     overflow: hidden;
@@ -1418,9 +1575,9 @@
 
 .hm__counter:hover {
     transform: translateY(-8px);
-    background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(66, 165, 245, 0.15);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    background: #ffffff;
+    border-color: rgba(21, 101, 192, 0.25);
+    box-shadow: 0 15px 40px rgba(21, 101, 192, 0.12);
 }
 
 .hm__counter-icon-wrap {
@@ -1432,13 +1589,13 @@
     height: 52px;
     margin: 0 auto;
     border-radius: 50%;
-    background: rgba(21, 101, 192, 0.12);
-    color: var(--hm-gold);
+    background: rgba(21, 101, 192, 0.1);
+    color: var(--hm-blue);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.1rem;
-    border: 1px solid rgba(66, 165, 245, 0.12);
+    border: 1px solid rgba(21, 101, 192, 0.15);
     transition: all 0.5s var(--hm-ease-spring);
 }
 
@@ -1454,7 +1611,7 @@
     display: block;
     font-size: 2.8rem;
     font-weight: 900;
-    background: linear-gradient(135deg, #fff, var(--hm-blue-pale));
+    background: linear-gradient(135deg, var(--hm-blue), var(--hm-blue-mid));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -1465,14 +1622,13 @@
 .hm__counter-label {
     font-size: 0.68rem;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.55);
+    color: #64748b;
     letter-spacing: 0.18em;
     text-transform: uppercase;
 }
 
 /* ═══════════════════════════════════════════════════════════════
    CLIENTS — FLOATING LOGO MARQUEE
-   (copied 1:1 from the Clients page "Trusted Across Industries")
 ═══════════════════════════════════════════════════════════════ */
 .hm__clients {
     padding: 5rem 0 4.5rem;
@@ -1482,7 +1638,6 @@
     border-top: 1px solid #e8edf5;
 }
 
-/* Section header — Clients page look */
 .hm__clients .hm__sec-head {
     margin-bottom: 2.8rem;
 }
@@ -1500,10 +1655,6 @@
     margin-bottom: 0.9rem;
 }
 
-.hm__clients .hm__tag svg {
-    font-size: 0.75rem;
-}
-
 .hm__clients .hm__h2 {
     color: #1a1a2e;
 }
@@ -1516,7 +1667,6 @@
     margin: 0.5rem auto 0;
 }
 
-/* Marquee rows */
 .hm__marquee {
     width: 100%;
     overflow: hidden;
@@ -1556,11 +1706,6 @@
     animation-play-state: paused;
 }
 
-.hm__marquee-track--rev {
-    animation-direction: reverse;
-    animation-duration: 130s;
-}
-
 .hm__marquee-item {
     flex-shrink: 0;
     height: 48px;
@@ -1584,18 +1729,6 @@
     object-fit: contain;
 }
 
-.hm__marquee-fallback {
-    font-size: 0.7rem;
-    font-weight: 500;
-    color: #8a96b0;
-    white-space: nowrap;
-    padding: 0 0.6rem;
-}
-
-.hm__marquee--rev {
-    margin-top: 0.6rem;
-}
-
 @keyframes hmMarquee {
     0% {
         transform: translateX(0);
@@ -1611,7 +1744,7 @@
 ═══════════════════════════════════════════════════════════════ */
 .hm__why {
     padding: 6.5rem 0;
-    background: var(--hm-navy-3);
+    background: #f7f9fc;
     position: relative;
     overflow: hidden;
 }
@@ -1622,7 +1755,7 @@
     height: 450px;
     border-radius: 50%;
     filter: blur(100px);
-    opacity: 0.18;
+    opacity: 0.1;
     pointer-events: none;
     z-index: 0;
     background: var(--hm-blue-mid);
@@ -1634,7 +1767,22 @@
     background: var(--hm-gold);
     top: -150px;
     right: -100px;
-    opacity: 0.08;
+    opacity: 0.06;
+}
+
+.hm .hm__why .hm__tag {
+    background: rgba(21, 101, 192, 0.08);
+    color: var(--hm-blue);
+    border-color: rgba(21, 101, 192, 0.2);
+}
+
+.hm .hm__why .hm__tag-dot {
+    background: var(--hm-blue);
+    box-shadow: 0 0 8px rgba(21, 101, 192, 0.6);
+}
+
+.hm .hm__why .hm__h2 {
+    color: #0f172a;
 }
 
 .hm__why-grid {
@@ -1649,9 +1797,10 @@
     position: relative;
     text-align: center;
     padding: 2.6rem 1.8rem 2rem;
-    background: var(--hm-card);
+    background: #ffffff;
     border-radius: var(--hm-radius);
-    border: 1px solid var(--hm-card-border);
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     transition: all 0.5s var(--hm-ease);
     overflow: hidden;
     isolation: isolate;
@@ -1676,9 +1825,9 @@
 
 .hm__why-card:hover {
     transform: translateY(-12px);
-    border-color: rgba(66, 165, 245, 0.2);
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4),
-        0 0 0 1px rgba(66, 165, 245, 0.1);
+    border-color: rgba(21, 101, 192, 0.25);
+    box-shadow: 0 20px 50px rgba(21, 101, 192, 0.15),
+        0 0 0 1px rgba(21, 101, 192, 0.15);
 }
 
 .hm__why-icon-wrap {
@@ -1692,7 +1841,7 @@
     position: absolute;
     inset: -6px;
     border-radius: 50%;
-    border: 1.5px solid rgba(66, 165, 245, 0.15);
+    border: 1.5px solid rgba(21, 101, 192, 0.2);
     transform: scale(0.8);
     opacity: 0;
     transition: all 0.5s var(--hm-ease);
@@ -1724,9 +1873,9 @@
     width: 100%;
     height: 100%;
     border-radius: 20px;
-    background: rgba(21, 101, 192, 0.1);
-    border: 1px solid rgba(66, 165, 245, 0.1);
-    color: var(--hm-blue-light);
+    background: rgba(21, 101, 192, 0.08);
+    border: 1px solid rgba(21, 101, 192, 0.15);
+    color: var(--hm-blue);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1747,19 +1896,19 @@
 .hm__why-title {
     font-size: 0.95rem;
     font-weight: 700;
-    color: var(--hm-white);
+    color: #0f172a;
     margin-bottom: 0.55rem;
     transition: color 0.35s;
 }
 
 .hm__why-card:hover .hm__why-title {
-    color: var(--hm-blue-light);
+    color: var(--hm-blue);
 }
 
 .hm__why-text {
     font-size: 0.78rem;
     font-weight: 300;
-    color: var(--hm-text-muted);
+    color: #64748b;
     line-height: 1.75;
 }
 
@@ -1769,14 +1918,14 @@
     right: 14px;
     font-size: 3.5rem;
     font-weight: 900;
-    color: rgba(66, 165, 245, 0.04);
+    color: rgba(21, 101, 192, 0.07);
     line-height: 1;
     transition: all 0.5s var(--hm-ease-smooth);
     pointer-events: none;
 }
 
 .hm__why-card:hover .hm__why-num {
-    color: rgba(245, 158, 11, 0.08);
+    color: rgba(245, 158, 11, 0.14);
     transform: scale(1.1) translate(-4px, -4px);
 }
 
@@ -1788,7 +1937,7 @@
     height: 100%;
     background: linear-gradient(120deg,
             transparent 38%,
-            rgba(245, 158, 11, 0.05) 50%,
+            rgba(21, 101, 192, 0.06) 50%,
             transparent 62%);
     transition: left 0.9s var(--hm-ease-smooth);
     pointer-events: none;
@@ -1952,260 +2101,19 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   ALTERNATING WHITE SECTIONS THEME
-═══════════════════════════════════════════════════════════════ */
-
-/* ─── 1. PRODUCTS SECTION → WHITE ──────────────────────────── */
-.hm .hm__products {
-    background: #f7f9fc;
-}
-
-.hm .hm__products .hm__products-bg-dots {
-    background-image: radial-gradient(circle,
-            rgba(21, 101, 192, 0.08) 1px,
-            transparent 1px);
-}
-
-.hm .hm__products .hm__tag {
-    background: rgba(21, 101, 192, 0.08);
-    color: var(--hm-blue);
-    border-color: rgba(21, 101, 192, 0.2);
-}
-
-.hm .hm__products .hm__tag-dot {
-    background: var(--hm-blue);
-    box-shadow: 0 0 8px rgba(21, 101, 192, 0.6);
-}
-
-.hm .hm__products .hm__h2 {
-    color: #0f172a;
-}
-
-.hm .hm__products .hm__sub {
-    color: #475569;
-}
-
-/* Category sub-headings in White Theme */
-.hm .hm__products .hm__prod-cat-badge {
-    background: rgba(21, 101, 192, 0.08);
-    border-color: rgba(21, 101, 192, 0.22);
-    color: var(--hm-blue);
-}
-
-.hm .hm__products .hm__prod-cat-title {
-    color: #0f172a;
-}
-
-.hm .hm__products .hm__prod-cat-title-accent {
-    background: linear-gradient(135deg, var(--hm-blue), var(--hm-gold));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.hm .hm__products .hm__prod-cat-sub {
-    color: #64748b;
-}
-
-.hm .hm__products .hm__prod-divider {
-    background: linear-gradient(90deg,
-            transparent 0%,
-            rgba(21, 101, 192, 0.18) 30%,
-            rgba(245, 158, 11, 0.3) 50%,
-            rgba(21, 101, 192, 0.18) 70%,
-            transparent 100%);
-}
-
-/* Product card - white theme */
-.hm .hm__products .hm__prod-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-}
-
-.hm .hm__products .hm__prod-card:hover {
-    box-shadow: 0 20px 50px rgba(21, 101, 192, 0.15),
-        0 0 0 1px rgba(21, 101, 192, 0.2);
-    border-color: rgba(21, 101, 192, 0.25);
-}
-
-.hm .hm__products .hm__prod-img {
-    background: #eef2f7;
-}
-
-.hm .hm__products .hm__prod-img img {
-    filter: brightness(1);
-    object-fit: contain;
-    padding: 14px;
-    box-sizing: border-box;
-}
-
-.hm .hm__products .hm__prod-badge {
-    background: rgba(255, 255, 255, 0.95);
-    color: var(--hm-blue);
-    border-color: rgba(21, 101, 192, 0.2);
-}
-
-.hm .hm__products .hm__prod-title {
-    color: #0f172a;
-}
-
-.hm .hm__products .hm__prod-card:hover .hm__prod-title {
-    color: var(--hm-blue);
-}
-
-.hm .hm__products .hm__prod-desc {
-    color: #64748b;
-}
-
-.hm .hm__products .hm__prod-link {
-    color: var(--hm-blue);
-}
-
-/* ─── 2. COUNTERS SECTION → WHITE ──────────────────────────── */
-.hm .hm__counters {
-    background: #ffffff;
-}
-
-.hm .hm__counters .hm__counters-overlay {
-    background-image: linear-gradient(rgba(21, 101, 192, 0.04) 1px,
-            transparent 1px),
-        linear-gradient(90deg, rgba(21, 101, 192, 0.04) 1px, transparent 1px);
-}
-
-.hm .hm__counters .hm__cshape--1 {
-    background: rgba(21, 101, 192, 0.12);
-}
-
-.hm .hm__counters .hm__cshape--2 {
-    background: rgba(245, 158, 11, 0.08);
-}
-
-.hm .hm__counters .hm__cshape--3 {
-    background: rgba(66, 165, 245, 0.08);
-}
-
-.hm .hm__counters .hm__counter {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-}
-
-.hm .hm__counters .hm__counter:hover {
-    background: #ffffff;
-    border-color: rgba(21, 101, 192, 0.25);
-    box-shadow: 0 15px 40px rgba(21, 101, 192, 0.12);
-}
-
-.hm .hm__counters .hm__counter-icon {
-    background: rgba(21, 101, 192, 0.1);
-    color: var(--hm-blue);
-    border-color: rgba(21, 101, 192, 0.15);
-}
-
-.hm .hm__counters .hm__counter-num {
-    background: linear-gradient(135deg, var(--hm-blue), var(--hm-blue-mid));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.hm .hm__counters .hm__counter-label {
-    color: #64748b;
-}
-
-/* ─── 3. WHY CHOOSE US SECTION → WHITE ─────────────────────── */
-.hm .hm__why {
-    background: #f7f9fc;
-}
-
-.hm .hm__why .hm__why-bg-shape {
-    opacity: 0.1;
-}
-
-.hm__why-bg-shape--2 {
-    opacity: 0.06;
-}
-
-.hm .hm__why .hm__tag {
-    background: rgba(21, 101, 192, 0.08);
-    color: var(--hm-blue);
-    border-color: rgba(21, 101, 192, 0.2);
-}
-
-.hm .hm__why .hm__tag-dot {
-    background: var(--hm-blue);
-    box-shadow: 0 0 8px rgba(21, 101, 192, 0.6);
-}
-
-.hm .hm__why .hm__h2 {
-    color: #0f172a;
-}
-
-.hm .hm__why .hm__why-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-}
-
-.hm .hm__why .hm__why-card:hover {
-    border-color: rgba(21, 101, 192, 0.25);
-    box-shadow: 0 20px 50px rgba(21, 101, 192, 0.15),
-        0 0 0 1px rgba(21, 101, 192, 0.15);
-}
-
-.hm .hm__why .hm__why-icon {
-    background: rgba(21, 101, 192, 0.08);
-    border-color: rgba(21, 101, 192, 0.15);
-    color: var(--hm-blue);
-}
-
-.hm .hm__why .hm__why-icon-ring {
-    border-color: rgba(21, 101, 192, 0.2);
-}
-
-.hm .hm__why .hm__why-title {
-    color: #0f172a;
-}
-
-.hm .hm__why .hm__why-card:hover .hm__why-title {
-    color: var(--hm-blue);
-}
-
-.hm .hm__why .hm__why-text {
-    color: #64748b;
-}
-
-.hm .hm__why .hm__why-num {
-    color: rgba(21, 101, 192, 0.07);
-}
-
-.hm .hm__why .hm__why-card:hover .hm__why-num {
-    color: rgba(245, 158, 11, 0.14);
-}
-
-.hm .hm__why .hm__why-shine {
-    background: linear-gradient(120deg,
-            transparent 38%,
-            rgba(21, 101, 192, 0.06) 50%,
-            transparent 62%);
-}
-
-/* ═══════════════════════════════════════════════════════════════
    RESPONSIVE DESIGN
 ═══════════════════════════════════════════════════════════════ */
 @media (max-width: 1024px) {
     .hm__hero-row {
-        gap: 2rem;
+        gap: 2.5rem;
     }
 
     .hm__hero-h1 {
-        font-size: 2.7rem;
+        font-size: 2.6rem;
     }
 
     .hm__hero-float-stage {
-        height: 360px;
-        max-height: 46vh;
+        height: 250px;
     }
 
     .hm__products-grid--4,
@@ -2239,7 +2147,7 @@
     .hm__hero-row {
         flex-direction: column;
         text-align: center;
-        gap: 2rem;
+        gap: 2.5rem;
     }
 
     .hm__hero-left {
@@ -2248,26 +2156,25 @@
     }
 
     .hm__hero-h1 {
-        font-size: 2.35rem;
+        font-size: 2.3rem;
         letter-spacing: -0.8px;
     }
 
     .hm__hero-p {
         font-size: 0.94rem;
-        margin: 0 auto;
-    }
-
-    .hm__hero-float-stage {
-        height: 270px;
-        max-height: 36vh;
-    }
-
-    .hm__hero-float-img {
-        max-width: 78%;
+        margin: 0 auto 2rem;
     }
 
     .hm__hero-btns {
-        margin-top: 2rem;
+        justify-content: center;
+    }
+
+    .hm__hero-float-stage {
+        height: 230px;
+    }
+
+    .hm__hero-info-badge {
+        padding: 0.65rem 0.9rem;
     }
 
     .hm__wrap {
@@ -2343,12 +2250,12 @@
 
 @media (max-width: 480px) {
     .hm__hero-h1 {
-        font-size: 1.9rem;
+        font-size: 1.85rem;
         letter-spacing: -0.5px;
     }
 
     .hm__hero-accent {
-        font-size: 1.85rem;
+        font-size: 1.8rem;
     }
 
     .hm__hero-p {
@@ -2356,12 +2263,16 @@
     }
 
     .hm__hero-float-stage {
-        height: 220px;
-        max-height: 30vh;
+        height: 190px;
     }
 
-    .hm__hero-float-img {
-        max-width: 84%;
+    .hm__hero-showcase {
+        padding: 1.2rem 1rem 1rem;
+    }
+
+    .hm__hero-tab {
+        font-size: 0.62rem;
+        padding: 0.32rem 0.7rem;
     }
 
     .hm__hero-btns {
