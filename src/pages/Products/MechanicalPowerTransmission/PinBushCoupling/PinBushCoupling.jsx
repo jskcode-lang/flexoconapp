@@ -97,21 +97,21 @@ const constructionParts = [
     icon: <FaBolt />,
     title: "Type - FPB/FSPB",
     description:
-      "Torque is transmitted securely through precision-machined high-tensile bolts to the machine input shaft.",
+      "  A flexible coupling combined with a brake drum, designed for torque transmission and braking in one compact unit. It uses pins and rubber bushes to absorb shocks, vibrations, and minor misalignments. ",
   },
   {
     number: "02",
     icon: <FaCubes />,
     title: "Type - PB",
     description:
-      "Formulated synthetic rubber bushes cushion drive impact, absorb shaft vibration, and compensate for angular misalignment.",
+      "A flexible coupling designed to transmit torque while accommodating slight misalignments and dampening vibrations. It uses pins fitted with straight cylindrical rubber bushes, offering a simple and efficient connection between two shafts.",
   },
   {
     number: "03",
     icon: <FaCog />,
     title: "Type - PBD",
     description:
-      "Standard flanges are precision-machined from high-grade cast iron (FG 200/260) for long-lasting structural rigidity.",
+      " A flexible coupling combined with a brake drum, designed for torque transmission and braking in one compact unit. It uses pins and rubber bushes to absorb shocks, vibrations, and minor misalignments. Ideal for systems requiring both power transmission and braking.",
   },
 ];
 
