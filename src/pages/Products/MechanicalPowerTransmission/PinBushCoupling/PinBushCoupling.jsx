@@ -95,30 +95,23 @@ const constructionParts = [
   {
     number: "01",
     icon: <FaBolt />,
-    title: "High-Tensile Steel Bolts",
+    title: "Type - FPB/FSPB",
     description:
       "Torque is transmitted securely through precision-machined high-tensile bolts to the machine input shaft.",
   },
   {
     number: "02",
     icon: <FaCubes />,
-    title: "Special Elastomer Bushes",
+    title: "Type - PB",
     description:
       "Formulated synthetic rubber bushes cushion drive impact, absorb shaft vibration, and compensate for angular misalignment.",
   },
   {
     number: "03",
     icon: <FaCog />,
-    title: "High-Grade Cast Iron Flanges",
+    title: "Type - PBD",
     description:
       "Standard flanges are precision-machined from high-grade cast iron (FG 200/260) for long-lasting structural rigidity.",
-  },
-  {
-    number: "04",
-    icon: <FaTools />,
-    title: "Cast Steel & Brake Drum Options",
-    description:
-      "Available with cast steel flanges for severe shock operations and integrated brake drums in standard and custom sizes.",
   },
 ];
 
