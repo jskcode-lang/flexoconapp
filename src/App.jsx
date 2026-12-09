@@ -1,7 +1,7 @@
 import { Suspense, lazy } from "react";
 import { Routes, Route } from "react-router-dom";
 
-import Navbar from "./components/Navbar/Navbar"; // <-- Imported Navbar
+import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
@@ -14,7 +14,7 @@ const Clients = lazy(() => import("./pages/Clients/Clients"));
 const QualityPolicy = lazy(() => import("./pages/QualityPolicy/QualityPolicy"));
 const Contact = lazy(() => import("./pages/Contact/Contact"));
 const Products = lazy(() => import("./pages/Products/Products"));
-const Blog = lazy(() => import("./pages/Blog/Blog")); // <-- Imported Blog
+const Blog = lazy(() => import("./pages/Blog/Blog"));
 
 // ─── Expansion Joints ─────────────────────────────────────────
 const NonMetallicExpansionJoints = lazy(
@@ -39,9 +39,13 @@ const GearedCoupling = lazy(
   () =>
     import("./pages/Products/MechanicalPowerTransmission/GearedCoupling/GearedCoupling"),
 );
-const PinBushTyreCoupling = lazy(
+const PinBushCoupling = lazy(
   () =>
-    import("./pages/Products/MechanicalPowerTransmission/PinBushTyreCoupling/PinBushTyreCoupling"),
+    import("./pages/Products/MechanicalPowerTransmission/PinBushCoupling/PinBushCoupling"),
+);
+const TyreCoupling = lazy(
+  () =>
+    import("./pages/Products/MechanicalPowerTransmission/TyreCoupling/TyreCoupling"),
 );
 
 // ─── 404 Page ────────────────────────────────────────────────
@@ -60,22 +64,23 @@ const App = () => {
     <div className="app">
       <ScrollToTop />
 
-      {/* Navbar rendered here globally */}
+      {/* Global Navigation Bar */}
       <Navbar />
 
       <main className="app__main">
         <ErrorBoundary>
           <Suspense fallback={<Loader />}>
             <Routes>
-              {/* Main */}
+              {/* Main Routes */}
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<AboutUs />} />
               <Route path="/products" element={<Products />} />
               <Route path="/clients" element={<Clients />} />
               <Route path="/quality-policy" element={<QualityPolicy />} />
               <Route path="/contact" element={<Contact />} />
-              <Route path="/blog" element={<Blog />} /> {/* <-- Blog Route */}
-              {/* Expansion Joints */}
+              <Route path="/blog" element={<Blog />} />
+
+              {/* Expansion Joints Routes */}
               <Route
                 path="/products/expansion-joints/non-metallic"
                 element={<NonMetallicExpansionJoints />}
@@ -88,7 +93,8 @@ const App = () => {
                 path="/products/expansion-joints/rubber"
                 element={<RubberExpansionJoints />}
               />
-              {/* Mechanical Power Transmission */}
+
+              {/* Mechanical Power Transmission Routes */}
               <Route
                 path="/products/mechanical-power-transmission/resilient-coupling"
                 element={<ResilientCoupling />}
@@ -98,9 +104,14 @@ const App = () => {
                 element={<GearedCoupling />}
               />
               <Route
-                path="/products/mechanical-power-transmission/pin-bush-tyre-coupling"
-                element={<PinBushTyreCoupling />}
+                path="/products/mechanical-power-transmission/pin-bush-coupling"
+                element={<PinBushCoupling />}
               />
+              <Route
+                path="/products/mechanical-power-transmission/tyre-coupling"
+                element={<TyreCoupling />}
+              />
+
               {/* 404 Fallback */}
               <Route path="*" element={<NotFound />} />
             </Routes>

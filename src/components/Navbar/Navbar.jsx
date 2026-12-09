@@ -82,7 +82,7 @@ const Navbar = () => {
           {/* Right Actions */}
           <div className="navbar__actions">
             <a
-              href="/assets/Brochure.pdf"
+              href={asset("assets/Brochure.pdf")}
               download
               className="navbar__brochure"
             >
@@ -101,7 +101,9 @@ const Navbar = () => {
             </a>
 
             <button
-              className={`navbar__menu-btn ${isOpen ? "navbar__menu-btn--open" : ""}`}
+              className={`navbar__menu-btn ${
+                isOpen ? "navbar__menu-btn--open" : ""
+              }`}
               onClick={() => dispatch({ type: "TOGGLE_MENU" })}
               aria-label="Toggle Menu"
               aria-expanded={isOpen}
@@ -134,7 +136,9 @@ const Navbar = () => {
                   to="/"
                   end
                   className={({ isActive }) =>
-                    `fullscreen-menu__link ${isActive ? "fullscreen-menu__link--active" : ""}`
+                    `fullscreen-menu__link ${
+                      isActive ? "fullscreen-menu__link--active" : ""
+                    }`
                   }
                   onClick={closeMenu}
                 >
@@ -146,7 +150,9 @@ const Navbar = () => {
                 <NavLink
                   to="/about"
                   className={({ isActive }) =>
-                    `fullscreen-menu__link ${isActive ? "fullscreen-menu__link--active" : ""}`
+                    `fullscreen-menu__link ${
+                      isActive ? "fullscreen-menu__link--active" : ""
+                    }`
                   }
                   onClick={closeMenu}
                 >
@@ -252,7 +258,7 @@ const Navbar = () => {
                       </div>
                     </li>
 
-                    {/* Mechanical */}
+                    {/* Mechanical Power Transmission */}
                     <li>
                       <button
                         className={`fullscreen-submenu__link fullscreen-submenu__link--btn ${
@@ -305,11 +311,20 @@ const Navbar = () => {
                           </li>
                           <li>
                             <NavLink
-                              to="/products/mechanical-power-transmission/pin-bush-tyre-coupling"
+                              to="/products/mechanical-power-transmission/pin-bush-coupling"
                               className="fullscreen-deep__link"
                               onClick={closeMenu}
                             >
-                              Pin Bush & Tyre Coupling
+                              Pin Bush Coupling
+                            </NavLink>
+                          </li>
+                          <li>
+                            <NavLink
+                              to="/products/mechanical-power-transmission/tyre-coupling"
+                              className="fullscreen-deep__link"
+                              onClick={closeMenu}
+                            >
+                              Tyre Coupling
                             </NavLink>
                           </li>
                         </ul>
@@ -323,7 +338,9 @@ const Navbar = () => {
                 <NavLink
                   to="/clients"
                   className={({ isActive }) =>
-                    `fullscreen-menu__link ${isActive ? "fullscreen-menu__link--active" : ""}`
+                    `fullscreen-menu__link ${
+                      isActive ? "fullscreen-menu__link--active" : ""
+                    }`
                   }
                   onClick={closeMenu}
                 >
@@ -335,7 +352,9 @@ const Navbar = () => {
                 <NavLink
                   to="/quality-policy"
                   className={({ isActive }) =>
-                    `fullscreen-menu__link ${isActive ? "fullscreen-menu__link--active" : ""}`
+                    `fullscreen-menu__link ${
+                      isActive ? "fullscreen-menu__link--active" : ""
+                    }`
                   }
                   onClick={closeMenu}
                 >
@@ -343,12 +362,13 @@ const Navbar = () => {
                 </NavLink>
               </li>
 
-              {/* Added Blog Link */}
               <li className="fullscreen-menu__item" style={{ "--i": 6 }}>
                 <NavLink
                   to="/blog"
                   className={({ isActive }) =>
-                    `fullscreen-menu__link ${isActive ? "fullscreen-menu__link--active" : ""}`
+                    `fullscreen-menu__link ${
+                      isActive ? "fullscreen-menu__link--active" : ""
+                    }`
                   }
                   onClick={closeMenu}
                 >
@@ -360,7 +380,9 @@ const Navbar = () => {
                 <NavLink
                   to="/contact"
                   className={({ isActive }) =>
-                    `fullscreen-menu__link ${isActive ? "fullscreen-menu__link--active" : ""}`
+                    `fullscreen-menu__link ${
+                      isActive ? "fullscreen-menu__link--active" : ""
+                    }`
                   }
                   onClick={closeMenu}
                 >
@@ -374,7 +396,7 @@ const Navbar = () => {
           <div className="fullscreen-menu__right">
             <h3 className="fullscreen-menu__title">Toplinks</h3>
             <ul className="fullscreen-menu__toplinks">
-              <li style={{ "--i": 2 }}>
+              <li style={{ "--i": 1 }}>
                 <NavLink
                   to="/products/expansion-joints/non-metallic"
                   onClick={closeMenu}
@@ -382,7 +404,7 @@ const Navbar = () => {
                   Non Metallic Expansion Joints
                 </NavLink>
               </li>
-              <li style={{ "--i": 3 }}>
+              <li style={{ "--i": 2 }}>
                 <NavLink
                   to="/products/expansion-joints/metallic"
                   onClick={closeMenu}
@@ -390,7 +412,7 @@ const Navbar = () => {
                   Metallic Expansion Joints
                 </NavLink>
               </li>
-              <li style={{ "--i": 4 }}>
+              <li style={{ "--i": 3 }}>
                 <NavLink
                   to="/products/expansion-joints/rubber"
                   onClick={closeMenu}
@@ -398,7 +420,7 @@ const Navbar = () => {
                   Rubber Expansion Joints
                 </NavLink>
               </li>
-              <li style={{ "--i": 5 }}>
+              <li style={{ "--i": 4 }}>
                 <NavLink
                   to="/products/mechanical-power-transmission/resilient-coupling"
                   onClick={closeMenu}
@@ -406,7 +428,7 @@ const Navbar = () => {
                   Resilient Coupling
                 </NavLink>
               </li>
-              <li style={{ "--i": 6 }}>
+              <li style={{ "--i": 5 }}>
                 <NavLink
                   to="/products/mechanical-power-transmission/geared-coupling"
                   onClick={closeMenu}
@@ -414,12 +436,28 @@ const Navbar = () => {
                   Geared Coupling
                 </NavLink>
               </li>
+              <li style={{ "--i": 6 }}>
+                <NavLink
+                  to="/products/mechanical-power-transmission/pin-bush-coupling"
+                  onClick={closeMenu}
+                >
+                  Pin Bush Coupling
+                </NavLink>
+              </li>
+              <li style={{ "--i": 7 }}>
+                <NavLink
+                  to="/products/mechanical-power-transmission/tyre-coupling"
+                  onClick={closeMenu}
+                >
+                  Tyre Coupling
+                </NavLink>
+              </li>
             </ul>
 
             <div className="fullscreen-menu__divider" />
 
             <a
-              href="/assets/brochure/brochure.pdf"
+              href={asset("assets/Brochure.pdf")}
               download
               className="fullscreen-menu__cta"
               onClick={closeMenu}
