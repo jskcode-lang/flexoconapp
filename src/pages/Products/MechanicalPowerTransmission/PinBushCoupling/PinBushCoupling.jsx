@@ -97,7 +97,7 @@ const constructionParts = [
     icon: <FaBolt />,
     title: "Type - FPB/FSPB",
     description:
-      "  A flexible coupling combined with a brake drum, designed for torque transmission and braking in one compact unit. It uses pins and rubber bushes to absorb shocks, vibrations, and minor misalignments. ",
+      "A flexible coupling combined with a brake drum, designed for torque transmission and braking in one compact unit. It uses pins and rubber bushes to absorb shocks, vibrations, and minor misalignments.",
   },
   {
     number: "02",
@@ -111,7 +111,7 @@ const constructionParts = [
     icon: <FaCog />,
     title: "Type - PBD",
     description:
-      " A flexible coupling combined with a brake drum, designed for torque transmission and braking in one compact unit. It uses pins and rubber bushes to absorb shocks, vibrations, and minor misalignments. Ideal for systems requiring both power transmission and braking.",
+      "A flexible coupling combined with a brake drum, designed for torque transmission and braking in one compact unit. It uses pins and rubber bushes to absorb shocks, vibrations, and minor misalignments. Ideal for systems requiring both power transmission and braking.",
   },
 ];
 
@@ -323,7 +323,7 @@ const PinBushCoupling = () => {
 
   return (
     <div className="pbc">
-      {/* ═══════════════ Hero ═══════════════ */}
+      {/* ═══════════════ Hero Section ═══════════════ */}
       <section className="pbc__hero">
         <div
           className="pbc__hero-background"
@@ -331,68 +331,114 @@ const PinBushCoupling = () => {
         />
         <div className="pbc__hero-overlay" />
 
-        <div className="pbc__hero-content">
-          <nav
-            className="pbc__breadcrumb pbc__hero-animate pbc__hero-animate--1"
-            aria-label="Breadcrumb"
-          >
-            <Link to="/products">Products</Link>
-            <FaChevronRight />
-            <span>Mechanical Power Transmission</span>
-            <FaChevronRight />
-            <span>Pin Bush Coupling</span>
-          </nav>
+        <div className="pbc__hero-container">
+          <div className="pbc__hero-grid">
+            {/* Left Column: Text & Actions */}
+            <div className="pbc__hero-content">
+              <nav
+                className="pbc__breadcrumb pbc__hero-animate pbc__hero-animate--1"
+                aria-label="Breadcrumb"
+              >
+                <Link to="/products">Products</Link>
+                <FaChevronRight />
+                <span>Mechanical Power Transmission</span>
+                <FaChevronRight />
+                <span>Pin Bush Coupling</span>
+              </nav>
 
-          <span className="pbc__hero-eyebrow pbc__hero-animate pbc__hero-animate--2">
-            Cushioned Power Transmission Solutions
-          </span>
+              <span className="pbc__hero-eyebrow pbc__hero-animate pbc__hero-animate--2">
+                Cushioned Power Transmission Solutions
+              </span>
 
-          <h1 className="pbc__hero-title pbc__hero-animate pbc__hero-animate--3">
-            Pin Bush
-            <span>Flexible Couplings</span>
-          </h1>
+              <h1 className="pbc__hero-title pbc__hero-animate pbc__hero-animate--3">
+                Pin Bush
+                <span>Flexible Couplings</span>
+              </h1>
 
-          <p className="pbc__hero-description pbc__hero-animate pbc__hero-animate--4">
-            Reliable cushioned-drive couplings transmitting torque through
-            high-tensile pins and rubber bushes to absorb vibration, accommodate
-            slight shaft misalignment, and protect equipment from sudden shock
-            loads.
-          </p>
+              <p className="pbc__hero-description pbc__hero-animate pbc__hero-animate--4">
+                Reliable cushioned-drive couplings transmitting torque through
+                high-tensile pins and rubber bushes to absorb vibration,
+                accommodate slight shaft misalignment, and protect equipment
+                from sudden shock loads.
+              </p>
 
-          <div className="pbc__hero-actions pbc__hero-animate pbc__hero-animate--5">
-            <Link to="/contact" className="pbc__button pbc__button--primary">
-              <FaPhoneAlt />
-              Request a Quote
-            </Link>
+              <div className="pbc__hero-actions pbc__hero-animate pbc__hero-animate--5">
+                <Link
+                  to="/contact"
+                  className="pbc__button pbc__button--primary"
+                >
+                  <FaPhoneAlt />
+                  Request a Quote
+                </Link>
 
-            <a
-              href={asset("assets/brochure/brochure.pdf")}
-              download
-              className="pbc__button pbc__button--outline"
-            >
-              <FaFileDownload />
-              Download Brochure
-            </a>
-          </div>
+                <a
+                  href={asset("assets/brochure/brochure.pdf")}
+                  download
+                  className="pbc__button pbc__button--outline"
+                >
+                  <FaFileDownload />
+                  Download Brochure
+                </a>
+              </div>
 
-          <div className="pbc__hero-chips pbc__hero-animate pbc__hero-animate--6">
-            <div className="pbc__hero-chip">
-              <FaCog />
-              20 Standard Models
+              <div className="pbc__hero-chips pbc__hero-animate pbc__hero-animate--6">
+                <div className="pbc__hero-chip">
+                  <FaCog />
+                  20 Standard Models
+                </div>
+                <div className="pbc__hero-chip">
+                  <FaBolt />
+                  0.81–249 kW at 100 RPM
+                </div>
+                <div className="pbc__hero-chip">
+                  <FaShieldAlt />
+                  Cushioned Drive Protection
+                </div>
+              </div>
             </div>
-            <div className="pbc__hero-chip">
-              <FaBolt />
-              0.81–249 kW at 100 RPM
-            </div>
-            <div className="pbc__hero-chip">
-              <FaShieldAlt />
-              Cushioned Drive Protection
+
+            {/* Right Column: Hero Visual Showcase */}
+            <div className="pbc__hero-visual pbc__hero-animate pbc__hero-animate--visual">
+              <div className="pbc__hero-stage">
+                <div className="pbc__hero-glow-ring" />
+                <div className="pbc__hero-orbit-ring" />
+
+                <div className="pbc__hero-image-wrap">
+                  <img
+                    src={PIN_BUSH_IMAGE}
+                    alt="Flexocon Pin Bush Flexible Coupling Assembly"
+                    className="pbc__hero-product-img"
+                  />
+                </div>
+
+                {/* Floating Highlight Badge: Top */}
+                <div className="pbc__hero-badge pbc__hero-badge--top">
+                  <div className="pbc__hero-badge-icon">
+                    <FaAward />
+                  </div>
+                  <div className="pbc__hero-badge-text">
+                    <strong>IS / DIN Standard</strong>
+                    <small>High-Grade FG 200/260 Cast Iron</small>
+                  </div>
+                </div>
+
+                {/* Floating Highlight Badge: Bottom */}
+                <div className="pbc__hero-badge pbc__hero-badge--bottom">
+                  <div className="pbc__hero-badge-icon">
+                    <FaBan />
+                  </div>
+                  <div className="pbc__hero-badge-text">
+                    <strong>100% Lubrication Free</strong>
+                    <small>Zero Maintenance Hub Assembly</small>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ═══════════════ Construction Cards ═══════════════ */}
+      {/* ═══════════════ Construction Cards (3-Box Fitted) ═══════════════ */}
       <section className="pbc__construction">
         <div className="pbc__container">
           <div className="pbc__construction-grid">
@@ -571,7 +617,9 @@ const PinBushCoupling = () => {
               <div className="pbc__specification-header">
                 <div>
                   <span>Engineering Parameters</span>
-                  <h3>Pin Bush Flexible Coupling Data</h3>
+                  <h3 style={{ color: "white" }}>
+                    Pin Bush Flexible Coupling Data
+                  </h3>
                 </div>
                 <FaBolt />
               </div>

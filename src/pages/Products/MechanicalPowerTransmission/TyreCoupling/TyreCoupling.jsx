@@ -334,7 +334,7 @@ const TyreCoupling = () => {
 
   return (
     <div className="tc">
-      {/* ═══════════════ Hero ═══════════════ */}
+      {/* ═══════════════ Hero Section ═══════════════ */}
       <section className="tc__hero">
         <div
           className="tc__hero-background"
@@ -342,61 +342,104 @@ const TyreCoupling = () => {
         />
         <div className="tc__hero-overlay" />
 
-        <div className="tc__hero-content">
-          <nav
-            className="tc__breadcrumb tc__hero-animate tc__hero-animate--1"
-            aria-label="Breadcrumb"
-          >
-            <Link to="/products">Products</Link>
-            <FaChevronRight />
-            <span>Mechanical Power Transmission</span>
-            <FaChevronRight />
-            <span>Tyre Coupling</span>
-          </nav>
+        <div className="tc__hero-container">
+          <div className="tc__hero-grid">
+            {/* Left Column: Text & Actions */}
+            <div className="tc__hero-content">
+              <nav
+                className="tc__breadcrumb tc__hero-animate tc__hero-animate--1"
+                aria-label="Breadcrumb"
+              >
+                <Link to="/products">Products</Link>
+                <FaChevronRight />
+                <span>Mechanical Power Transmission</span>
+                <FaChevronRight />
+                <span>Tyre Coupling</span>
+              </nav>
 
-          <span className="tc__hero-eyebrow tc__hero-animate tc__hero-animate--2">
-            High Misalignment &amp; Shock Absorption
-          </span>
+              <span className="tc__hero-eyebrow tc__hero-animate tc__hero-animate--2">
+                High Misalignment &amp; Shock Absorption
+              </span>
 
-          <h1 className="tc__hero-title tc__hero-animate tc__hero-animate--3">
-            Tyre Flexible
-            <span>Couplings</span>
-          </h1>
+              <h1 className="tc__hero-title tc__hero-animate tc__hero-animate--3">
+                Tyre Flexible
+                <span>Couplings</span>
+              </h1>
 
-          <p className="tc__hero-description tc__hero-animate tc__hero-animate--4">
-            Highly flexible rubber tyre couplings engineered to accommodate
-            severe angular, parallel, and axial shaft misalignments while
-            dampening torsional vibrations and isolating heavy impact loads.
-          </p>
+              <p className="tc__hero-description tc__hero-animate tc__hero-animate--4">
+                Highly flexible rubber tyre couplings engineered to accommodate
+                severe angular, parallel, and axial shaft misalignments while
+                dampening torsional vibrations and isolating heavy impact loads.
+              </p>
 
-          <div className="tc__hero-actions tc__hero-animate tc__hero-animate--5">
-            <Link to="/contact" className="tc__button tc__button--primary">
-              <FaPhoneAlt />
-              Request a Quote
-            </Link>
+              <div className="tc__hero-actions tc__hero-animate tc__hero-animate--5">
+                <Link to="/contact" className="tc__button tc__button--primary">
+                  <FaPhoneAlt />
+                  Request a Quote
+                </Link>
 
-            <a
-              href={asset("assets/brochure/brochure.pdf")}
-              download
-              className="tc__button tc__button--outline"
-            >
-              <FaFileDownload />
-              Download Brochure
-            </a>
-          </div>
+                <a
+                  href={asset("assets/brochure/brochure.pdf")}
+                  download
+                  className="tc__button tc__button--outline"
+                >
+                  <FaFileDownload />
+                  Download Brochure
+                </a>
+              </div>
 
-          <div className="tc__hero-chips tc__hero-animate tc__hero-animate--6">
-            <div className="tc__hero-chip">
-              <FaCompressArrowsAlt />
-              Up to 4° Angular Tolerance
+              <div className="tc__hero-chips tc__hero-animate tc__hero-animate--6">
+                <div className="tc__hero-chip">
+                  <FaCompressArrowsAlt />
+                  Up to 4° Angular Tolerance
+                </div>
+                <div className="tc__hero-chip">
+                  <FaArrowsAltH />
+                  Up to 3 mm Parallel
+                </div>
+                <div className="tc__hero-chip">
+                  <FaSyncAlt />
+                  Up to 8 mm End Float
+                </div>
+              </div>
             </div>
-            <div className="tc__hero-chip">
-              <FaArrowsAltH />
-              Up to 3 mm Parallel
-            </div>
-            <div className="tc__hero-chip">
-              <FaSyncAlt />
-              Up to 8 mm End Float
+
+            {/* Right Column: Hero Visual Showcase */}
+            <div className="tc__hero-visual tc__hero-animate tc__hero-animate--visual">
+              <div className="tc__hero-stage">
+                <div className="tc__hero-glow-ring" />
+                <div className="tc__hero-orbit-ring" />
+
+                <div className="tc__hero-image-wrap">
+                  <img
+                    src={TYRE_IMAGE}
+                    alt="Flexocon Tyre Flexible Coupling Assembly"
+                    className="tc__hero-product-img"
+                  />
+                </div>
+
+                {/* Floating Highlight Badge: Top */}
+                <div className="tc__hero-badge tc__hero-badge--top">
+                  <div className="tc__hero-badge-icon">
+                    <FaCompressArrowsAlt />
+                  </div>
+                  <div className="tc__hero-badge-text">
+                    <strong>High Misalignment</strong>
+                    <small>Up to 4° Angular &amp; 3 mm Parallel</small>
+                  </div>
+                </div>
+
+                {/* Floating Highlight Badge: Bottom */}
+                <div className="tc__hero-badge tc__hero-badge--bottom">
+                  <div className="tc__hero-badge-icon">
+                    <FaTools />
+                  </div>
+                  <div className="tc__hero-badge-text">
+                    <strong>Radial Replacement</strong>
+                    <small>In-Situ Swap Without Moving Hubs</small>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
