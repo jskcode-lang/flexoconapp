@@ -75,7 +75,7 @@ const Reveal = ({ children, dir = "up", delay = 0, className = "" }) => {
 };
 
 // ─── Constants & Data ──────────────────────────────────────────
-const HERO_IMG = BASE + "/assets/img_4.png";
+const HERO_IMG = BASE + "assets/resilient_coupling.png";
 
 const coreParts = [
   {
