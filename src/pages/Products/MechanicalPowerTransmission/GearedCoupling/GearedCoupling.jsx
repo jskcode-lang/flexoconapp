@@ -33,7 +33,7 @@ import "./GearedCoupling.css";
 
 const BASE = import.meta.env.BASE_URL || "/flexoconapp";
 
-// ── InView ────────────────────────────────────────────────────
+// ─── InView ────────────────────────────────────────────────────
 const useInView = (opts = {}) => {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -55,7 +55,7 @@ const useInView = (opts = {}) => {
   return [ref, visible];
 };
 
-// ── Reveal ────────────────────────────────────────────────────
+// ─── Reveal ────────────────────────────────────────────────────
 const Reveal = ({ children, dir = "up", delay = 0, className = "" }) => {
   const [ref, vis] = useInView();
   const d = {
@@ -76,8 +76,8 @@ const Reveal = ({ children, dir = "up", delay = 0, className = "" }) => {
   );
 };
 
-// ── Data ──────────────────────────────────────────────────────
-const HERO_IMG = BASE + "/assets/img_5.png";
+// ─── Data ──────────────────────────────────────────────────────
+const HERO_IMG = BASE + "assets/geared_coupling.png";
 
 const coreParts = [
   {
@@ -304,7 +304,7 @@ const gallery = [
   { src: BASE + "/assets/images/gc-6.jpg", title: "Spacer Type Assembly" },
 ];
 
-// ── Component ─────────────────────────────────────────────────
+// ─── Component ─────────────────────────────────────────────────
 const GearedCoupling = () => {
   const [lb, setLb] = useState({ open: false, idx: 0 });
   const [openFaq, setOpenFaq] = useState(null);
@@ -337,68 +337,128 @@ const GearedCoupling = () => {
       {/* ═══ HERO ═══ */}
       <section className="gc__hero">
         <div
-          className="gc__hero-bg"
-          style={{ backgroundImage: `url(${HERO_IMG})` }}
+          className="gc__hero-background"
+          style={{
+            backgroundImage: `url("${BASE}/assets/images/pbtc/pbtc-hero.jpg")`,
+          }}
         />
-        <div className="gc__hero-ov" />
-        <div className="gc__hero-content">
-          <div className="gc__crumb gc__ha gc__ha--1">
-            <Link to="/products">Products</Link>
-            <FaChevronRight />
-            <Link to="/products">Mechanical Power Transmission</Link>
-            <FaChevronRight />
-            <span>Geared Coupling</span>
-          </div>
-          <h1 className="gc__hero-h1 gc__ha gc__ha--2">
-            Flexocon
-            <span className="gc__hero-accent">Geared Coupling</span>
-          </h1>
-          <p className="gc__hero-p gc__ha gc__ha--3">
-            Precision-manufactured flexible gear coupling for efficient{" "}
-            <strong>mechanical power transmission</strong>. Accommodates angular
-            (±1.5°), parallel &amp; axial misalignment with{" "}
-            <strong>crown gear teeth</strong> for longer service life.
-          </p>
-          <div className="gc__hero-btns gc__ha gc__ha--4">
-            <Link to="/contact" className="gc__btn gc__btn--fill">
-              <FaPhoneAlt /> Get a Quote
-            </Link>
-            <a
-              href={BASE + "/assets/brochure/brochure.pdf"}
-              download
-              className="gc__btn gc__btn--line"
-            >
-              <FaFileDownload /> Brochure
-            </a>
-          </div>
-          <div className="gc__hero-chips gc__ha gc__ha--5">
-            <div className="gc__hero-chip">
-              <FaCog /> Crown Gear Teeth
+        <div className="gc__hero-overlay" />
+
+        <div className="gc__hero-container">
+          <div className="gc__hero-grid">
+            {/* Left Column: Text */}
+            <div className="gc__hero-content">
+              <nav
+                className="gc__breadcrumb gc__hero-animate gc__hero-animate--1"
+                aria-label="Breadcrumb"
+              >
+                <Link to="/products">Products</Link>
+                <FaChevronRight />
+                <Link to="/products">Mechanical Power Transmission</Link>
+                <FaChevronRight />
+                <span>Geared Coupling</span>
+              </nav>
+
+              <span className="gc__hero-eyebrow gc__hero-animate gc__hero-animate--2">
+                Precision Power Transmission Solutions
+              </span>
+
+              <h1 className="gc__hero-title gc__hero-animate gc__hero-animate--3">
+                Flexocon
+                <span>Geared Coupling</span>
+              </h1>
+
+              <p className="gc__hero-description gc__hero-animate gc__hero-animate--4">
+                Precision-manufactured flexible gear coupling for efficient{" "}
+                <strong>mechanical power transmission</strong>. Accommodates
+                angular (±1.5°), parallel &amp; axial misalignment with{" "}
+                <strong>crown gear teeth</strong> for longer service life.
+              </p>
+
+              <div className="gc__hero-actions gc__hero-animate gc__hero-animate--5">
+                <Link to="/contact" className="gc__button gc__button--primary">
+                  <FaPhoneAlt />
+                  Request a Quote
+                </Link>
+
+                <a
+                  href={BASE + "/assets/brochure/brochure.pdf"}
+                  download
+                  className="gc__button gc__button--outline"
+                >
+                  <FaFileDownload />
+                  Download Brochure
+                </a>
+              </div>
+
+              <div className="gc__hero-chips gc__hero-animate gc__hero-animate--6">
+                <div className="gc__hero-chip">
+                  <FaCog /> Crown Gear Teeth
+                </div>
+                <div className="gc__hero-chip">
+                  <FaCompressArrowsAlt /> ±1.5° Angular
+                </div>
+                <div className="gc__hero-chip">
+                  <FaThermometerHalf /> Up to 120°C
+                </div>
+              </div>
             </div>
-            <div className="gc__hero-chip">
-              <FaCompressArrowsAlt /> ±1.5° Angular
-            </div>
-            <div className="gc__hero-chip">
-              <FaThermometerHalf /> Up to 120°C
+
+            {/* Right Column: Animated Hero Visual */}
+            <div className="gc__hero-visual gc__hero-animate gc__hero-animate--visual">
+              <div className="gc__hero-stage">
+                <div className="gc__hero-glow-ring" />
+                <div className="gc__hero-orbit-ring" />
+
+                <div className="gc__hero-image-wrap">
+                  <img
+                    src={HERO_IMG}
+                    alt="Flexocon Geared Coupling Assembly"
+                    className="gc__hero-product-img"
+                  />
+                </div>
+
+                {/* Floating Badge: Top */}
+                <div className="gc__hero-badge gc__hero-badge--top">
+                  <div className="gc__hero-badge-icon">
+                    <FaCog />
+                  </div>
+                  <div className="gc__hero-badge-text">
+                    <strong>Crown Gear Teeth</strong>
+                    <small>Longer Life & Less Backlash</small>
+                  </div>
+                </div>
+
+                {/* Floating Badge: Bottom */}
+                <div className="gc__hero-badge gc__hero-badge--bottom">
+                  <div className="gc__hero-badge-icon">
+                    <FaCrosshairs />
+                  </div>
+                  <div className="gc__hero-badge-text">
+                    <strong>±1.5° Angular</strong>
+                    <small>High Misalignment Tolerance</small>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ═══ CORE ═══ */}
-      <section className="gc__core">
-        <div className="gc__wrap">
-          <div className="gc__core-strip">
-            {coreParts.map((c, i) => (
-              <Reveal key={i} dir="up" delay={i * 120}>
-                <div className="gc__core-card">
-                  <div className="gc__core-num">
-                    {String(i + 1).padStart(2, "0")}
-                  </div>
-                  <div className="gc__core-icon">{c.icon}</div>
-                  <h3 className="gc__core-title">{c.label}</h3>
-                  <p className="gc__core-text">{c.desc}</p>
-                </div>
+      {/* ═══ CONSTRUCTION (3-Item Fitted Grid) ═══ */}
+      <section className="gc__construction">
+        <div className="gc__container">
+          <div className="gc__construction-grid">
+            {coreParts.map((part, index) => (
+              <Reveal key={part.label} direction="up" delay={index * 90}>
+                <article className="gc__construction-card">
+                  <span className="gc__construction-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="gc__construction-icon">{part.icon}</div>
+                  <h2 className="gc__construction-title">{part.label}</h2>
+                  <p className="gc__construction-text">{part.desc}</p>
+                </article>
               </Reveal>
             ))}
           </div>
@@ -407,197 +467,218 @@ const GearedCoupling = () => {
 
       {/* ═══ ABOUT ═══ */}
       <section className="gc__about">
-        <div className="gc__wrap">
+        <div className="gc__container">
           <div className="gc__about-row">
-            <Reveal dir="left" className="gc__about-left">
-              <div className="gc__about-img-box">
+            <Reveal direction="left" className="gc__about-media-wrap">
+              <div className="gc__about-media">
                 <img
                   src={HERO_IMG}
-                  alt="Geared Coupling Detail"
+                  alt="Flexocon Geared Coupling"
                   loading="lazy"
                 />
                 <div className="gc__about-badge">
-                  <span className="gc__about-badge-num">±1.5°</span>
-                  <span className="gc__about-badge-label">
-                    Angular Misalignment
-                  </span>
+                  <strong>±1.5°</strong>
+                  <span>Angular Tolerance</span>
                 </div>
+                <div className="gc__about-line" />
               </div>
             </Reveal>
-            <Reveal dir="right" delay={150} className="gc__about-right">
-              <span className="gc__tag">How It Works</span>
-              <h2 className="gc__h2">Precision Gear Coupling Technology</h2>
-              <p className="gc__p">
-                Flexocon Geared Coupling is used to join two rotating shafts for
-                efficient transmission of <strong>mechanical power</strong>. The
-                full gear flexible coupling consists of{" "}
-                <strong>two identical toothed hubs</strong>,{" "}
-                <strong>two identical flanged sleeves</strong> with internal
-                teeth, a gasket, bolts with spring washers, lube plugs, and{" "}
-                <strong>O-ring seals</strong> for grease retention.
-              </p>
-              <p className="gc__p">
-                Flexocon Geared Couplings are manufactured employing{" "}
-                <strong>tested raw materials</strong> through precision
-                manufacturing processes using{" "}
-                <strong>
-                  special purpose machines, jigs, fixtures, tooling and gauges
-                </strong>{" "}
-                — subject to continuous inspection at every stage.
-              </p>
-              <p className="gc__p">
-                They are designed to accommodate{" "}
-                <strong>angular, parallel, and axial misalignments</strong>. Up
-                to <strong>±1.5° angular misalignment</strong> capacity is
-                provided in standard couplings.
-              </p>
-              <div className="gc__about-quote">
-                <FaQuoteLeft className="gc__about-qi" />
-                <p>
-                  Crown gear teeth, close tolerance bolts, and heat-treated
-                  components ensure longer life, less backlash, and
-                  vibration-free power transmission.
+
+            <Reveal
+              direction="right"
+              delay={130}
+              className="gc__about-content-wrap"
+            >
+              <div className="gc__about-content">
+                <span className="gc__section-tag">Geared Coupling</span>
+
+                <h2 className="gc__section-title">
+                  Precision Gear Coupling Technology
+                </h2>
+
+                <p className="gc__paragraph">
+                  Flexocon Geared Coupling is used to join two rotating shafts
+                  for efficient transmission of{" "}
+                  <strong>mechanical power</strong>. The full gear flexible
+                  coupling consists of{" "}
+                  <strong>two identical toothed hubs</strong>,{" "}
+                  <strong>two identical flanged sleeves</strong> with internal
+                  teeth, a gasket, bolts with spring washers, lube plugs, and{" "}
+                  <strong>O-ring seals</strong> for grease retention.
                 </p>
+
+                <p className="gc__paragraph">
+                  Flexocon Geared Couplings are manufactured employing{" "}
+                  <strong>tested raw materials</strong> through precision
+                  manufacturing processes using{" "}
+                  <strong>
+                    special purpose machines, jigs, fixtures, tooling and gauges
+                  </strong>{" "}
+                  — subject to continuous inspection at every stage.
+                </p>
+
+                <p className="gc__paragraph">
+                  They are designed to accommodate{" "}
+                  <strong>angular, parallel, and axial misalignments</strong>.
+                  Up to <strong>±1.5° angular misalignment</strong> capacity is
+                  provided in standard couplings.
+                </p>
+
+                <div className="gc__quote">
+                  <FaQuoteLeft />
+                  <p>
+                    Crown gear teeth, close tolerance bolts, and heat-treated
+                    components ensure longer life, less backlash, and
+                    vibration-free power transmission.
+                  </p>
+                </div>
               </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ═══ FEATURES — Bento ═══ */}
-      <section className="gc__feat">
-        <div className="gc__wrap">
-          <Reveal dir="up">
-            <div className="gc__sec-head">
-              <span className="gc__tag">Advantages</span>
-              <h2 className="gc__h2">Features &amp; Benefits</h2>
-              <p className="gc__sub">
+      {/* ═══ FEATURES ═══ */}
+      <section className="gc__features">
+        <div className="gc__container">
+          <Reveal direction="up">
+            <div className="gc__section-heading">
+              <span className="gc__section-tag">Key Advantages</span>
+              <h2 className="gc__section-title">Features &amp; Benefits</h2>
+              <p className="gc__section-subtitle">
                 Precision-engineered for maximum power transmission efficiency
               </p>
             </div>
           </Reveal>
-          <div className="gc__bento">
-            {features.map((f, i) => (
-              <Reveal key={i} dir="up" delay={i * 70}>
-                <div
-                  className={`gc__bento-card ${i === 0 || i === 5 ? "gc__bento-card--wide" : ""}`}
-                >
-                  <div className="gc__bento-icon">{f.icon}</div>
-                  <div>
-                    <h3 className="gc__bento-title">{f.title}</h3>
-                    <p className="gc__bento-text">{f.text}</p>
+
+          <div className="gc__features-grid">
+            {features.map((feature, index) => (
+              <Reveal key={feature.title} direction="up" delay={index * 70}>
+                <article className="gc__feature-card">
+                  <div className="gc__feature-icon">{feature.icon}</div>
+                  <div className="gc__feature-body">
+                    <h3>{feature.title}</h3>
+                    <p>{feature.text}</p>
                   </div>
-                </div>
+                  <span className="gc__feature-index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </article>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══ TYPES — Timeline ═══ */}
-      <section className="gc__types">
-        <div className="gc__wrap">
-          <Reveal dir="up">
-            <div className="gc__sec-head">
-              <span className="gc__tag">Product Range</span>
-              <h2 className="gc__h2">Range of Geared Couplings</h2>
-              <p className="gc__sub">
+      {/* ═══ TYPES / RANGE ═══ */}
+      <section className="gc__range">
+        <div className="gc__container">
+          <Reveal direction="up">
+            <div className="gc__section-heading">
+              <span className="gc__section-tag">Product Range</span>
+              <h2 className="gc__section-title">Range of Geared Couplings</h2>
+              <p className="gc__section-subtitle">
                 13 configurations for every industrial requirement
               </p>
             </div>
           </Reveal>
-          <div className="gc__timeline">
-            {couplingTypes.map((t, i) => (
-              <Reveal
-                key={i}
-                dir={i % 2 === 0 ? "left" : "right"}
-                delay={i * 80}
-              >
-                <div className="gc__tl-item">
-                  <div className="gc__tl-dot">
-                    <span>{String(i + 1).padStart(2, "0")}</span>
+
+          <div className="gc__range-grid">
+            {couplingTypes.map((item, index) => (
+              <Reveal key={item.name} direction="up" delay={index * 90}>
+                <article className="gc__range-card">
+                  <div className="gc__range-top">
+                    <span className="gc__range-number">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="gc__range-tag">{item.tag}</span>
                   </div>
-                  <div className="gc__tl-card">
-                    <span className="gc__tl-tag">{t.tag}</span>
-                    <h3 className="gc__tl-name">{t.name}</h3>
-                    <p className="gc__tl-desc">{t.desc}</p>
-                  </div>
-                </div>
+                  <h3>{item.name}</h3>
+                  <p>{item.desc}</p>
+                </article>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══ SPECS ═══ */}
-      <section className="gc__specs">
-        <div className="gc__wrap">
-          <div className="gc__specs-row">
-            <Reveal dir="left">
-              <div>
-                <span className="gc__tag">Technical Data</span>
-                <h2 className="gc__h2">Specifications</h2>
-                <p className="gc__p">
-                  Manufactured using special purpose machines with continuous
-                  quality inspection. Crown gear teeth and close tolerance bolts
-                  ensure precision performance.
-                </p>
-                <div className="gc__specs-pills">
-                  {[
-                    "Crown gear tooth profile",
-                    "Heat treated components",
-                    "O-ring sealed lubrication",
-                    "Custom bore & keyway",
-                    "Static & dynamic balancing",
-                  ].map((p, i) => (
-                    <div className="gc__specs-pill" key={i}>
-                      <FaCheckCircle className="gc__specs-pill-i" />
-                      <span>{p}</span>
-                    </div>
-                  ))}
+      {/* ═══ SPECIFICATIONS ═══ */}
+      <section className="gc__specifications">
+        <div className="gc__container">
+          <Reveal direction="up">
+            <div className="gc__section-heading">
+              <span className="gc__section-tag">Engineering Data</span>
+              <h2 className="gc__section-title">Technical Specifications</h2>
+              <p className="gc__section-subtitle">
+                Manufactured using special purpose machines with continuous
+                quality inspection
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal direction="up">
+            <div className="gc__specification-card">
+              <div className="gc__specification-header">
+                <div>
+                  <span>Technical Data</span>
+                  <h3>Geared Coupling Parameters</h3>
                 </div>
+                <FaCog />
               </div>
-            </Reveal>
-            <Reveal dir="right" delay={150}>
-              <div className="gc__specs-tbl-wrap">
-                <table className="gc__specs-tbl">
+
+              <div className="gc__table-wrap">
+                <table className="gc__table">
                   <thead>
                     <tr>
                       <th>Parameter</th>
-                      <th>Value</th>
+                      <th>Specification Value</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {specifications.map((s, i) => (
-                      <tr key={i}>
-                        <td>{s.label}</td>
-                        <td>{s.value}</td>
+                    {specifications.map((spec) => (
+                      <tr key={spec.label}>
+                        <td>{spec.label}</td>
+                        <td>{spec.value}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-            </Reveal>
-          </div>
+            </div>
+          </Reveal>
+
+          <Reveal direction="up" delay={150}>
+            <p className="gc__specification-note">
+              <FaCheckCircle />
+              Final selection depends on transmitted power, shaft size,
+              operating speed, and misalignment requirements.
+            </p>
+          </Reveal>
         </div>
       </section>
 
-      {/* ═══ APPS ═══ */}
-      <section className="gc__apps">
-        <div className="gc__wrap">
-          <Reveal dir="up">
-            <div className="gc__sec-head">
-              <span className="gc__tag">Industries</span>
-              <h2 className="gc__h2">Applications</h2>
+      {/* ═══ APPLICATIONS ═══ */}
+      <section className="gc__applications">
+        <div className="gc__container">
+          <Reveal direction="up">
+            <div className="gc__section-heading">
+              <span className="gc__section-tag">Industrial Uses</span>
+              <h2 className="gc__section-title">Typical Applications</h2>
+              <p className="gc__section-subtitle">
+                Designed for high vibration environments, pulsating loads, and
+                drives with intentional shaft misalignment.
+              </p>
             </div>
           </Reveal>
-          <div className="gc__apps-flow">
-            {applications.map((a, i) => (
-              <Reveal key={i} dir="up" delay={i * 60}>
-                <div className="gc__app-chip">
-                  <span className="gc__app-chip-icon">{a.icon}</span>
-                  {a.title}
-                </div>
+
+          <div className="gc__application-grid">
+            {applications.map((app, index) => (
+              <Reveal key={app.title} direction="up" delay={index * 55}>
+                <article className="gc__application-card">
+                  <span className="gc__application-icon">{app.icon}</span>
+                  <h3>{app.title}</h3>
+                  <FaArrowRight className="gc__application-arrow" />
+                </article>
               </Reveal>
             ))}
           </div>
@@ -606,74 +687,97 @@ const GearedCoupling = () => {
 
       {/* ═══ FAQ ═══ */}
       <section className="gc__faq">
-        <div className="gc__wrap">
+        <div className="gc__container">
           <div className="gc__faq-layout">
-            <Reveal dir="left">
-              <div className="gc__faq-left">
-                <span className="gc__tag">Common Questions</span>
-                <h2 className="gc__h2">FAQ</h2>
-                <p className="gc__p">
-                  Everything about Flexocon Geared Couplings.
+            <Reveal direction="left">
+              <div className="gc__faq-introduction">
+                <span className="gc__section-tag">Common Questions</span>
+                <h2 className="gc__section-title">
+                  Frequently Asked Questions
+                </h2>
+                <p className="gc__paragraph">
+                  Find answers regarding torque ratings, crown teeth,
+                  misalignment limits, and sizing.
                 </p>
+
+                <Link to="/contact" className="gc__faq-contact">
+                  <FaPhoneAlt />
+                  <div>
+                    <span>Need selection assistance?</span>
+                    <strong>Talk to our engineers</strong>
+                  </div>
+                  <FaArrowRight />
+                </Link>
               </div>
             </Reveal>
-            <Reveal dir="right" delay={100}>
+
+            <Reveal direction="right" delay={120}>
               <div className="gc__faq-list">
-                {faqData.map((f, i) => (
-                  <div
-                    key={i}
-                    className={`gc__faq-item ${openFaq === i ? "gc__faq-item--open" : ""}`}
-                  >
-                    <button
-                      className="gc__faq-q"
-                      onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                {faqData.map((faq, index) => {
+                  const isOpen = openFaq === index;
+                  return (
+                    <article
+                      key={faq.q}
+                      className={`gc__faq-item ${isOpen ? "gc__faq-item--open" : ""}`}
                     >
-                      <span>{f.q}</span>
-                      {openFaq === i ? <FaMinus /> : <FaPlus />}
-                    </button>
-                    <div className="gc__faq-a-wrap">
-                      <p className="gc__faq-a">{f.a}</p>
-                    </div>
-                  </div>
-                ))}
+                      <button
+                        type="button"
+                        className="gc__faq-question"
+                        onClick={() => setOpenFaq(isOpen ? null : index)}
+                        aria-expanded={isOpen}
+                      >
+                        <span>{faq.q}</span>
+                        <span className="gc__faq-control">
+                          {isOpen ? <FaMinus /> : <FaPlus />}
+                        </span>
+                      </button>
+
+                      <div className="gc__faq-answer-wrap">
+                        <p className="gc__faq-answer">{faq.a}</p>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ═══ WHY ═══ */}
+      {/* ═══ WHY FLEXCON ═══ */}
       <section className="gc__why">
-        <div className="gc__wrap">
-          <div className="gc__why-row">
-            <Reveal dir="left">
-              <div className="gc__why-left">
-                <span className="gc__tag">Our Edge</span>
-                <h2 className="gc__h2">Why Flexocon?</h2>
-                <p className="gc__p">
-                  Precision manufacturing with tested materials, special purpose
-                  machines, and continuous quality inspection.
+        <div className="gc__container">
+          <div className="gc__why-layout">
+            <Reveal direction="left">
+              <div className="gc__why-introduction">
+                <span className="gc__section-tag">The Flexocon Edge</span>
+                <h2 className="gc__section-title">
+                  Precision Manufacturing, Proven Performance
+                </h2>
+                <p className="gc__paragraph">
+                  With over 25 years of engineering manufacturing, Flexocon
+                  Geared Couplings provide rock-solid reliability across the
+                  nation.
                 </p>
-                <div className="gc__why-badge">
-                  <FaStar className="gc__why-badge-icon" />
+
+                <div className="gc__why-highlight">
+                  <FaStar />
                   <div>
-                    <span className="gc__why-badge-num">25+</span>
-                    <span className="gc__why-badge-label">
-                      Years of Excellence
-                    </span>
+                    <strong>25+</strong>
+                    <span>Years Manufacturing Excellence</span>
                   </div>
                 </div>
               </div>
             </Reveal>
-            <Reveal dir="right" delay={150}>
-              <div className="gc__why-grid">
-                {whyUs.map((w, i) => (
-                  <Reveal key={i} dir="right" delay={i * 50 + 200}>
-                    <div className="gc__why-item">
-                      <FaCheckCircle className="gc__why-tick" />
-                      <span>{w}</span>
-                    </div>
-                  </Reveal>
+
+            <Reveal direction="right" delay={120}>
+              <div className="gc__why-list">
+                {whyUs.map((item, index) => (
+                  <div className="gc__why-item" key={item}>
+                    <FaCheckCircle />
+                    <span>{item}</span>
+                    <small>{String(index + 1).padStart(2, "0")}</small>
+                  </div>
                 ))}
               </div>
             </Reveal>
@@ -682,32 +786,35 @@ const GearedCoupling = () => {
       </section>
 
       {/* ═══ GALLERY ═══ */}
-      <section className="gc__gal">
-        <div className="gc__wrap">
-          <Reveal dir="up">
-            <div className="gc__sec-head">
-              <span className="gc__tag">Gallery</span>
-              <h2 className="gc__h2">Product Showcase</h2>
+      <section className="gc__gallery">
+        <div className="gc__container">
+          <Reveal direction="up">
+            <div className="gc__section-heading">
+              <span className="gc__section-tag">Product Gallery</span>
+              <h2 className="gc__section-title">Geared Coupling Showcase</h2>
+              <p className="gc__section-subtitle">
+                Explore full geared, half geared, spacer, brake drum, and mill
+                motor configurations.
+              </p>
             </div>
           </Reveal>
-          <div className="gc__gal-grid">
-            {gallery.map((g, i) => (
-              <Reveal key={i} dir="up" delay={i * 100}>
-                <div
-                  className="gc__gal-item"
-                  onClick={() => setLb({ open: true, idx: i })}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") setLb({ open: true, idx: i });
-                  }}
+
+          <div className="gc__gallery-grid">
+            {gallery.map((image, index) => (
+              <Reveal key={image.src} direction="up" delay={index * 80}>
+                <button
+                  type="button"
+                  className="gc__gallery-item"
+                  onClick={() => setLb({ open: true, idx: index })}
+                  aria-label={`Open image: ${image.title}`}
                 >
-                  <img src={g.src} alt={g.title} loading="lazy" />
-                  <div className="gc__gal-over">
+                  <img src={image.src} alt={image.title} loading="lazy" />
+                  <span className="gc__gallery-overlay">
                     <FaSearchPlus />
-                    <span>{g.title}</span>
-                  </div>
-                </div>
+                    <strong>{image.title}</strong>
+                    <small>View image</small>
+                  </span>
+                </button>
               </Reveal>
             ))}
           </div>
@@ -716,19 +823,26 @@ const GearedCoupling = () => {
 
       {/* ═══ CTA ═══ */}
       <section className="gc__cta">
-        <div className="gc__wrap">
-          <Reveal dir="up">
+        <div className="gc__container">
+          <Reveal direction="up">
             <div className="gc__cta-box">
-              <div>
-                <h2 className="gc__cta-h2">Need a Custom Geared Coupling?</h2>
-                <p className="gc__cta-p">
-                  Any size, configuration, bore &amp; keyway —
-                  precision-engineered to your specifications.
+              <div className="gc__cta-icon">
+                <FaCog />
+              </div>
+
+              <div className="gc__cta-content">
+                <span>Need a Custom Geared Coupling?</span>
+                <h2>Get Sizing &amp; Pricing Assistance</h2>
+                <p>
+                  Any size, bore, keyway, or configuration — engineered to your
+                  exact specifications.
                 </p>
               </div>
-              <Link to="/contact" className="gc__btn gc__btn--white">
-                <FaPhoneAlt /> Contact Us{" "}
-                <FaArrowRight className="gc__btn-arr" />
+
+              <Link to="/contact" className="gc__button gc__button--white">
+                <FaPhoneAlt />
+                Contact Us
+                <FaArrowRight />
               </Link>
             </div>
           </Reveal>
@@ -737,42 +851,61 @@ const GearedCoupling = () => {
 
       {/* ═══ LIGHTBOX ═══ */}
       {lb.open && (
-        <div className="gc__lb" onClick={() => setLb({ open: false, idx: 0 })}>
-          <div className="gc__lb-inner" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="gc__lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Product image gallery"
+          onClick={() => setLb({ open: false, idx: 0 })}
+        >
+          <div
+            className="gc__lightbox-inner"
+            onClick={(event) => event.stopPropagation()}
+          >
             <button
-              className="gc__lb-close"
+              type="button"
+              className="gc__lightbox-close"
               onClick={() => setLb({ open: false, idx: 0 })}
+              aria-label="Close image"
             >
               <FaTimes />
             </button>
+
             <button
-              className="gc__lb-nav gc__lb-nav--l"
+              type="button"
+              className="gc__lightbox-navigation gc__lightbox-navigation--previous"
               onClick={() =>
                 setLb((p) => ({
                   ...p,
                   idx: (p.idx - 1 + gallery.length) % gallery.length,
                 }))
               }
+              aria-label="Previous image"
             >
-              ‹
+              &#8249;
             </button>
+
             <img
               src={gallery[lb.idx].src}
               alt={gallery[lb.idx].title}
-              className="gc__lb-img"
+              className="gc__lightbox-image"
             />
+
             <button
-              className="gc__lb-nav gc__lb-nav--r"
+              type="button"
+              className="gc__lightbox-navigation gc__lightbox-navigation--next"
               onClick={() =>
                 setLb((p) => ({ ...p, idx: (p.idx + 1) % gallery.length }))
               }
+              aria-label="Next image"
             >
-              ›
+              &#8250;
             </button>
-            <div className="gc__lb-cap">
-              <span>{gallery[lb.idx].title}</span>
+
+            <div className="gc__lightbox-caption">
+              <strong>{gallery[lb.idx].title}</strong>
               <span>
-                {lb.idx + 1}/{gallery.length}
+                {lb.idx + 1} / {gallery.length}
               </span>
             </div>
           </div>
