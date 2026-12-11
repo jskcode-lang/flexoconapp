@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import Footer from "../../../../components/Footer/Footer";
 import {
   FaIndustry,
   FaCheckCircle,
@@ -24,10 +25,12 @@ import {
   FaTachometerAlt,
   FaCubes,
   FaClipboardCheck,
+  FaAward,
 } from "react-icons/fa";
 import "./NonMetallicExpansionJoints.css";
 
 const BASE = import.meta.env.BASE_URL || "/flexoconapp";
+
 // ── InView Hook ───────────────────────────────────────────────
 const useInView = (options = {}) => {
   const ref = useRef(null);
@@ -80,7 +83,8 @@ const FadeIn = ({ children, direction = "up", delay = 0, className = "" }) => {
 };
 
 // ── Constants ─────────────────────────────────────────────────
-const HERO_IMAGE = BASE + "/assets/img_1.png";
+const HERO_IMAGE = BASE + "assets/non_metallic_expansion.png";
+const HERO_BACKGROUND = BASE + "assets/images/pbtc/pbtc-hero.jpg";
 
 // ── Data ──────────────────────────────────────────────────────
 const highlights = [
@@ -305,77 +309,117 @@ const NonMetallicExpansionJoints = () => {
 
   return (
     <div className="nmej">
-      {/* ═══════════════════════════════════════════════════════
-          HERO
-          ═══════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════
+          HERO — Two Columns + Right Visual
+          ═══════════════════════════════ */}
       <section className="nmej__hero">
-        <div className="nmej__hero-bg" />
-        <div className="nmej__hero-particles">
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
+        <div
+          className="nmej__hero-background"
+          style={{ backgroundImage: `url("${HERO_BACKGROUND}")` }}
+        />
+        <div className="nmej__hero-overlay" />
 
-        <div className="nmej__hero-wrapper">
-          <div className="nmej__hero-text">
-            <div className="nmej__breadcrumb nmej__hanim nmej__hanim--1">
-              <Link to="/products">Products</Link>
-              <FaChevronRight />
-              <Link to="/products">Expansion Joints</Link>
-              <FaChevronRight />
-              <span>Non Metallic</span>
-            </div>
-
-            <h1 className="nmej__hero-title nmej__hanim nmej__hanim--2">
-              Non Metallic
-              <br />
-              <span className="nmej__hero-highlight">
-                Fabric Expansion Joints
-              </span>
-            </h1>
-
-            <p className="nmej__hero-desc nmej__hanim nmej__hanim--3">
-              Manufactured as per{" "}
-              <strong>FSA, USA (Fluid Sealing Association)</strong> standard.
-              Premium fabric expansion joints engineered for superior
-              flexibility, thermal resistance up to <strong>1400°C</strong> and
-              pressure up to <strong>2000 mm WG</strong>.
-            </p>
-
-            <div className="nmej__hero-actions nmej__hanim nmej__hanim--4">
-              <Link to="/contact" className="nmej__btn nmej__btn--primary">
-                <FaPhoneAlt />
-                Get a Quote
-              </Link>
-              <a
-                href="/assets/brochure/brochure.pdf"
-                download
-                className="nmej__btn nmej__btn--outline"
+        <div className="nmej__hero-container">
+          <div className="nmej__hero-grid">
+            {/* Left content */}
+            <div className="nmej__hero-content">
+              <nav
+                className="nmej__breadcrumb nmej__hero-animate nmej__hero-animate--1"
+                aria-label="Breadcrumb"
               >
-                <FaFileDownload />
-                Brochure
-              </a>
-            </div>
-          </div>
+                <Link to="/products">Products</Link>
+                <FaChevronRight />
+                <Link to="/products">Expansion Joints</Link>
+                <FaChevronRight />
+                <span>Non Metallic</span>
+              </nav>
 
-          <div className="nmej__hero-image nmej__hanim nmej__hanim--5">
-            <div className="nmej__hero-img-wrap">
-              <img
-                src={HERO_IMAGE}
-                alt="Non Metallic Fabric Expansion Joint"
-                loading="eager"
-              />
-              <div className="nmej__hero-img-glow" />
+              <span className="nmej__hero-eyebrow nmej__hero-animate nmej__hero-animate--2">
+                FSA, USA Standard Manufacturing
+              </span>
+
+              <h1 className="nmej__hero-title nmej__hero-animate nmej__hero-animate--3">
+                Non Metallic
+                <span>Fabric Expansion Joints</span>
+              </h1>
+
+              <p className="nmej__hero-description nmej__hero-animate nmej__hero-animate--4">
+                Manufactured as per{" "}
+                <strong>FSA, USA (Fluid Sealing Association)</strong> standard.
+                Premium fabric expansion joints engineered for superior
+                flexibility, thermal resistance up to <strong>1400°C</strong>{" "}
+                and pressure up to <strong>2000 mm WG</strong>.
+              </p>
+
+              <div className="nmej__hero-actions nmej__hero-animate nmej__hero-animate--5">
+                <Link to="/contact" className="nmej__btn nmej__btn--primary">
+                  <FaPhoneAlt />
+                  Request a Quote
+                </Link>
+                <a
+                  href={BASE + "/assets/brochure/brochure.pdf"}
+                  download
+                  className="nmej__btn nmej__btn--outline"
+                >
+                  <FaFileDownload />
+                  Download Brochure
+                </a>
+              </div>
+
+              <div className="nmej__hero-chips nmej__hero-animate nmej__hero-animate--6">
+                <div className="nmej__hero-chip">
+                  <FaThermometerHalf /> Up to 1400°C
+                </div>
+                <div className="nmej__hero-chip">
+                  <FaTachometerAlt /> Up to 2000 mm WG
+                </div>
+                <div className="nmej__hero-chip">
+                  <FaRulerCombined /> Custom Sizes &amp; Shapes
+                </div>
+              </div>
+            </div>
+
+            {/* Right visual stage */}
+            <div className="nmej__hero-visual nmej__hero-animate nmej__hero-animate--visual">
+              <div className="nmej__hero-stage">
+                <div className="nmej__hero-glow-ring" />
+                <div className="nmej__hero-orbit-ring" />
+                <div className="nmej__hero-image-wrap">
+                  <img
+                    src={HERO_IMAGE}
+                    alt="Non Metallic Fabric Expansion Joint"
+                    className="nmej__hero-product-img"
+                  />
+                </div>
+
+                <div className="nmej__hero-badge nmej__hero-badge--top">
+                  <div className="nmej__hero-badge-icon">
+                    <FaGlobeAmericas />
+                  </div>
+                  <div className="nmej__hero-badge-text">
+                    <strong>FSA, USA Standard</strong>
+                    <small>Fluid Sealing Association</small>
+                  </div>
+                </div>
+
+                <div className="nmej__hero-badge nmej__hero-badge--bottom">
+                  <div className="nmej__hero-badge-icon">
+                    <FaFire />
+                  </div>
+                  <div className="nmej__hero-badge-text">
+                    <strong>Up to 1400°C</strong>
+                    <small>Multi-Layer Fabric Construction</small>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          HIGHLIGHTS STRIP
-          ═══════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════
+          HIGHLIGHTS — 4 Columns
+          ═══════════════════════════════ */}
       <section className="nmej__highlights">
         <div className="nmej__container">
           <div className="nmej__highlights-grid">
@@ -394,19 +438,19 @@ const NonMetallicExpansionJoints = () => {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          INTRO / ABOUT
-          ═══════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════
+          INTRO — Left Text / Right Stats
+          ═══════════════════════════════ */}
       <section className="nmej__intro">
         <div className="nmej__container">
-          <div className="nmej__intro-grid">
+          <div className="nmej__intro-row">
             <FadeIn direction="left">
               <div className="nmej__intro-content">
-                <span className="nmej__tag">About the Product</span>
-                <h2 className="nmej__title">
+                <span className="nmej__section-tag">About the Product</span>
+                <h2 className="nmej__section-title">
                   What Are Fabric Expansion Joints?
                 </h2>
-                <p className="nmej__text">
+                <p className="nmej__paragraph">
                   Fabric Expansion Joints (also known as Non-Metallic Expansion
                   Joints or Flexible Connectors) are manufactured as per{" "}
                   <strong>FSA, USA (Fluid Sealing Association)</strong>{" "}
@@ -414,7 +458,7 @@ const NonMetallicExpansionJoints = () => {
                   in ductwork and piping systems to absorb thermal expansion,
                   vibration, and misalignment.
                 </p>
-                <p className="nmej__text">
+                <p className="nmej__paragraph">
                   They are mainly used with{" "}
                   <strong>
                     Industrial Fans, Mechanical Dust Collectors, Electrostatic
@@ -426,7 +470,7 @@ const NonMetallicExpansionJoints = () => {
                   <strong>1400°C</strong> and pressure up to{" "}
                   <strong>2000 mm WG</strong>.
                 </p>
-                <p className="nmej__text">
+                <p className="nmej__paragraph">
                   The sizes and shapes shall be as per customer requirement —
                   including round, rectangular, and any custom configurations.
                   Each joint is engineered using a combination of advanced
@@ -434,9 +478,8 @@ const NonMetallicExpansionJoints = () => {
                   fabrics, ceramic fiber insulation, and stainless steel wire
                   mesh reinforcement.
                 </p>
-
-                <div className="nmej__intro-quote">
-                  <FaQuoteLeft className="nmej__quote-icon" />
+                <div className="nmej__quote">
+                  <FaQuoteLeft />
                   <p>
                     Our Fabric Expansion Joints are designed as per FSA, USA
                     standards to deliver unmatched flexibility, extreme
@@ -447,7 +490,7 @@ const NonMetallicExpansionJoints = () => {
               </div>
             </FadeIn>
 
-            <FadeIn direction="right" delay={150}>
+            <FadeIn direction="right" delay={130}>
               <div className="nmej__intro-stats">
                 {[
                   { num: "1400°C", label: "Max Temperature" },
@@ -466,16 +509,18 @@ const NonMetallicExpansionJoints = () => {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          FEATURES
-          ═══════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════
+          FEATURES — 3 Columns
+          ═══════════════════════════════ */}
       <section className="nmej__features">
         <div className="nmej__container">
           <FadeIn direction="up">
-            <div className="nmej__section-head">
-              <span className="nmej__tag">Why Choose Us</span>
-              <h2 className="nmej__title">Key Features &amp; Benefits</h2>
-              <p className="nmej__subtitle">
+            <div className="nmej__section-heading">
+              <span className="nmej__section-tag">Key Advantages</span>
+              <h2 className="nmej__section-title">
+                Key Features &amp; Benefits
+              </h2>
+              <p className="nmej__section-subtitle">
                 Engineered as per FSA, USA standards for extreme industrial
                 conditions
               </p>
@@ -484,31 +529,35 @@ const NonMetallicExpansionJoints = () => {
 
           <div className="nmej__features-grid">
             {features.map((f, i) => (
-              <FadeIn key={i} direction="up" delay={i * 100}>
-                <div className="nmej__feature-card">
+              <FadeIn key={i} direction="up" delay={i * 70}>
+                <article className="nmej__feature-card">
                   <div className="nmej__feature-icon">{f.icon}</div>
-                  <h3 className="nmej__feature-title">{f.title}</h3>
-                  <p className="nmej__feature-text">{f.text}</p>
-                  <div className="nmej__feature-num">
-                    {String(i + 1).padStart(2, "0")}
+                  <div className="nmej__feature-body">
+                    <h3>{f.title}</h3>
+                    <p>{f.text}</p>
                   </div>
-                </div>
+                  <span className="nmej__feature-index">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </article>
               </FadeIn>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          MATERIALS
-          ═══════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════
+          MATERIALS — 3 Columns
+          ═══════════════════════════════ */}
       <section className="nmej__materials">
         <div className="nmej__container">
           <FadeIn direction="up">
-            <div className="nmej__section-head">
-              <span className="nmej__tag">Construction Details</span>
-              <h2 className="nmej__title">Multi-Layer Material Construction</h2>
-              <p className="nmej__subtitle">
+            <div className="nmej__section-heading">
+              <span className="nmej__section-tag">Construction Details</span>
+              <h2 className="nmej__section-title">
+                Multi-Layer Material Construction
+              </h2>
+              <p className="nmej__section-subtitle">
                 Each layer is carefully selected and assembled for optimal
                 performance
               </p>
@@ -518,41 +567,52 @@ const NonMetallicExpansionJoints = () => {
           <div className="nmej__materials-grid">
             {materials.map((m, i) => (
               <FadeIn key={i} direction="up" delay={i * 90}>
-                <div className="nmej__material-card">
+                <article className="nmej__material-card">
                   <div className="nmej__material-header">
                     <h3 className="nmej__material-name">{m.name}</h3>
-                    <span className="nmej__material-temp">{m.temp}</span>
+                    <span className="nmej__material-tag">{m.temp}</span>
                   </div>
                   <p className="nmej__material-desc">{m.desc}</p>
-                  <div className="nmej__material-num">
+                  <span className="nmej__material-num">
                     {String(i + 1).padStart(2, "0")}
-                  </div>
-                </div>
+                  </span>
+                </article>
               </FadeIn>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
+      {/* ═══════════════════════════════
           SPECIFICATIONS
-          ═══════════════════════════════════════════════════════ */}
-      <section className="nmej__specs">
+          ═══════════════════════════════ */}
+      <section className="nmej__specifications">
         <div className="nmej__container">
-          <div className="nmej__specs-grid">
+          <FadeIn direction="up">
+            <div className="nmej__section-heading">
+              <span className="nmej__section-tag">Technical Data</span>
+              <h2 className="nmej__section-title">Technical Specifications</h2>
+              <p className="nmej__section-subtitle">
+                Designed and manufactured as per FSA, USA standards for
+                high-temperature ducting applications
+              </p>
+            </div>
+          </FadeIn>
+
+          <div className="nmej__spec-row">
             <FadeIn direction="left">
-              <div className="nmej__specs-info">
-                <span className="nmej__tag">Technical Data</span>
-                <h2 className="nmej__title">Technical Specifications</h2>
-                <p className="nmej__text">
+              <div className="nmej__spec-intro">
+                <h3 className="nmej__spec-intro-title">
+                  Quality &amp; Standards
+                </h3>
+                <p className="nmej__paragraph">
                   Our fabric expansion joints are manufactured as per{" "}
                   <strong>FSA, USA</strong> standards, meeting international
                   quality benchmarks. We are capable of handling temperature up
                   to <strong>1400°C</strong> and pressure up to{" "}
                   <strong>2000 mm WG</strong>.
                 </p>
-
-                <div className="nmej__specs-highlights">
+                <div className="nmej__spec-highlights">
                   {[
                     {
                       icon: <FaCog />,
@@ -571,8 +631,8 @@ const NonMetallicExpansionJoints = () => {
                       text: "FSA, USA standard compliance",
                     },
                   ].map((h, i) => (
-                    <div className="nmej__specs-hl" key={i}>
-                      <div className="nmej__specs-hl-icon">{h.icon}</div>
+                    <div className="nmej__spec-hl" key={i}>
+                      <span className="nmej__spec-hl-icon">{h.icon}</span>
                       <span>{h.text}</span>
                     </div>
                   ))}
@@ -581,12 +641,12 @@ const NonMetallicExpansionJoints = () => {
             </FadeIn>
 
             <FadeIn direction="right" delay={150}>
-              <div className="nmej__specs-table-wrap">
-                <table className="nmej__specs-table">
+              <div className="nmej__spec-table-wrap">
+                <table className="nmej__spec-table">
                   <thead>
                     <tr>
                       <th>Parameter</th>
-                      <th>Value</th>
+                      <th>Specification</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -604,16 +664,16 @@ const NonMetallicExpansionJoints = () => {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          APPLICATIONS
-          ═══════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════
+          APPLICATIONS — 4 Columns
+          ═══════════════════════════════ */}
       <section className="nmej__applications">
         <div className="nmej__container">
           <FadeIn direction="up">
-            <div className="nmej__section-head">
-              <span className="nmej__tag">Industries We Serve</span>
-              <h2 className="nmej__title">Applications</h2>
-              <p className="nmej__subtitle">
+            <div className="nmej__section-heading">
+              <span className="nmej__section-tag">Industries We Serve</span>
+              <h2 className="nmej__section-title">Applications</h2>
+              <p className="nmej__section-subtitle">
                 Trusted across industries for critical ducting, fan connections,
                 ESP systems, and high-temperature piping
               </p>
@@ -622,41 +682,48 @@ const NonMetallicExpansionJoints = () => {
 
           <div className="nmej__app-grid">
             {applications.map((app, i) => (
-              <FadeIn key={i} direction="up" delay={i * 80}>
-                <div className="nmej__app-card">
+              <FadeIn key={i} direction="up" delay={i * 60}>
+                <article className="nmej__app-card">
                   <div className="nmej__app-icon">{app.icon}</div>
                   <div>
                     <h3 className="nmej__app-title">{app.title}</h3>
                     <p className="nmej__app-desc">{app.desc}</p>
                   </div>
-                </div>
+                </article>
               </FadeIn>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
+      {/* ═══════════════════════════════
           WHY CHOOSE US
-          ═══════════════════════════════════════════════════════ */}
+          ═══════════════════════════════ */}
       <section className="nmej__why">
         <div className="nmej__container">
-          <div className="nmej__why-grid">
+          <div className="nmej__why-row">
             <FadeIn direction="left">
-              <div className="nmej__why-content">
-                <span className="nmej__tag">Our Strengths</span>
-                <h2 className="nmej__title">Why Choose Flexocon?</h2>
-                <p className="nmej__text">
+              <div className="nmej__why-intro">
+                <span className="nmej__section-tag">Our Strengths</span>
+                <h2 className="nmej__section-title">Why Choose Flexocon?</h2>
+                <p className="nmej__paragraph">
                   With over 25 years of manufacturing experience and 500+
                   successful installations, Flexocon Engineers Pvt. Ltd. is your
                   trusted partner for high-quality fabric expansion joints
                   manufactured as per international FSA, USA standards.
                 </p>
+                <div className="nmej__why-badge">
+                  <FaAward className="nmej__why-badge-icon" />
+                  <div>
+                    <strong>25+</strong>
+                    <span>Years of Excellence</span>
+                  </div>
+                </div>
               </div>
             </FadeIn>
 
             <FadeIn direction="right" delay={150}>
-              <div className="nmej__why-list">
+              <div className="nmej__why-items">
                 {whyChooseUs.map((item, i) => (
                   <FadeIn key={i} direction="right" delay={i * 60 + 200}>
                     <div className="nmej__why-item">
@@ -671,16 +738,16 @@ const NonMetallicExpansionJoints = () => {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
+      {/* ═══════════════════════════════
           GALLERY
-          ═══════════════════════════════════════════════════════ */}
+          ═══════════════════════════════ */}
       <section className="nmej__gallery">
         <div className="nmej__container">
           <FadeIn direction="up">
-            <div className="nmej__section-head">
-              <span className="nmej__tag">Product Gallery</span>
-              <h2 className="nmej__title">Our Products in Action</h2>
-              <p className="nmej__subtitle">
+            <div className="nmej__section-heading">
+              <span className="nmej__section-tag">Product Gallery</span>
+              <h2 className="nmej__section-title">Our Products in Action</h2>
+              <p className="nmej__section-subtitle">
                 Fabric expansion joints manufactured for diverse industrial
                 applications
               </p>
@@ -690,78 +757,79 @@ const NonMetallicExpansionJoints = () => {
           <div className="nmej__gallery-grid">
             {galleryImages.map((img, i) => (
               <FadeIn key={i} direction="up" delay={i * 100}>
-                <div
-                  className="nmej__gallery-item"
+                <button
+                  type="button"
+                  className="nmej__gallery-card"
                   onClick={() => setLightbox({ open: true, index: i })}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter")
-                      setLightbox({ open: true, index: i });
-                  }}
+                  aria-label={`Open image: ${img.title}`}
                 >
                   <img src={img.src} alt={img.title} loading="lazy" />
                   <div className="nmej__gallery-overlay">
                     <FaSearchPlus />
                     <span>{img.title}</span>
                   </div>
-                </div>
+                </button>
               </FadeIn>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
+      {/* ═══════════════════════════════
           CTA
-          ═══════════════════════════════════════════════════════ */}
+          ═══════════════════════════════ */}
       <section className="nmej__cta">
         <div className="nmej__container">
           <FadeIn direction="up">
-            <div className="nmej__cta-inner">
+            <div className="nmej__cta-box">
+              <div className="nmej__cta-icon">
+                <FaCog />
+              </div>
               <div className="nmej__cta-text">
-                <h2 className="nmej__cta-title">
-                  Need a Custom Fabric Expansion Joint?
-                </h2>
-                <p className="nmej__cta-desc">
+                <span>Need a Custom Fabric Expansion Joint?</span>
+                <h2>Get Sizing &amp; Pricing Assistance</h2>
+                <p>
                   Our engineering team can design and manufacture custom fabric
                   expansion joints as per FSA, USA standards — tailored to your
                   exact temperature, pressure, and size requirements.
                 </p>
               </div>
-              <div className="nmej__cta-actions">
-                <Link to="/contact" className="nmej__btn nmej__btn--white">
-                  <FaPhoneAlt />
-                  Contact Us
-                  <FaArrowRight className="nmej__btn-arrow" />
-                </Link>
-              </div>
+              <Link to="/contact" className="nmej__btn nmej__btn--primary">
+                <FaPhoneAlt />
+                Contact Us
+                <FaArrowRight />
+              </Link>
             </div>
           </FadeIn>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
+      {/* ═══════════════════════════════
           LIGHTBOX
-          ═══════════════════════════════════════════════════════ */}
+          ═══════════════════════════════ */}
       {lightbox.open && (
         <div
           className="nmej__lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Product image gallery"
           onClick={() => setLightbox({ open: false, index: 0 })}
         >
           <div
-            className="nmej__lightbox-content"
+            className="nmej__lightbox-inner"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              type="button"
               className="nmej__lightbox-close"
               onClick={() => setLightbox({ open: false, index: 0 })}
-              aria-label="Close"
+              aria-label="Close image"
             >
               <FaTimes />
             </button>
 
             <button
+              type="button"
               className="nmej__lightbox-nav nmej__lightbox-nav--prev"
               onClick={() =>
                 setLightbox((p) => ({
@@ -770,18 +838,19 @@ const NonMetallicExpansionJoints = () => {
                     (p.index - 1 + galleryImages.length) % galleryImages.length,
                 }))
               }
-              aria-label="Previous"
+              aria-label="Previous image"
             >
-              ‹
+              &#8249;
             </button>
 
             <img
               src={galleryImages[lightbox.index].src}
               alt={galleryImages[lightbox.index].title}
-              className="nmej__lightbox-image"
+              className="nmej__lightbox-img"
             />
 
             <button
+              type="button"
               className="nmej__lightbox-nav nmej__lightbox-nav--next"
               onClick={() =>
                 setLightbox((p) => ({
@@ -789,20 +858,22 @@ const NonMetallicExpansionJoints = () => {
                   index: (p.index + 1) % galleryImages.length,
                 }))
               }
-              aria-label="Next"
+              aria-label="Next image"
             >
-              ›
+              &#8250;
             </button>
 
             <div className="nmej__lightbox-caption">
-              <span>{galleryImages[lightbox.index].title}</span>
-              <span className="nmej__lightbox-counter">
+              <strong>{galleryImages[lightbox.index].title}</strong>
+              <span>
                 {lightbox.index + 1} / {galleryImages.length}
               </span>
             </div>
           </div>
         </div>
       )}
+
+      <Footer />
     </div>
   );
 };
