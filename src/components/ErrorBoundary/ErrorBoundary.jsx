@@ -16,7 +16,7 @@ class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    this.setState({ errorInfo });
+    this.setState({ error, errorInfo });
     console.error("Error caught by ErrorBoundary:", error, errorInfo);
   }
 
@@ -26,48 +26,54 @@ class ErrorBoundary extends React.Component {
       error: null,
       errorInfo: null,
     });
-    window.location.href = import.meta.env.BASE_URL;
+    window.location.href = import.meta.env.BASE_URL || "/";
+  };
+
+  handleReload = () => {
+    window.location.reload();
   };
 
   render() {
     if (this.state.hasError) {
+      const errorMessage =
+        this.state.error?.stack ||
+        this.state.error?.message ||
+        this.state.error?.toString() ||
+        "Unknown error";
+
+      const componentStack = this.state.errorInfo?.componentStack || "";
+
       return (
         <div className="error__wrapper">
           <div className="error__card">
             <div className="error__icon">⚠️</div>
             <h1 className="error__title">Something Went Wrong</h1>
             <p className="error__subtitle">
-              An unexpected error occurred. Please try refreshing the page.
+              The page crashed. The error details are shown below.
             </p>
 
-            {/* Show error details only in development */}
-            {import.meta.env.DEV && (
-              <details className="error__details">
-                <summary className="error__summary">
-                  View Error Details (Dev Only)
-                </summary>
-                <div className="error__stack">
-                  <p className="error__message">
-                    {this.state.error && this.state.error.toString()}
-                  </p>
-                  <pre className="error__trace">
-                    {this.state.errorInfo &&
-                      this.state.errorInfo.componentStack}
-                  </pre>
-                </div>
-              </details>
-            )}
+            <div className="error__details">
+              <p className="error__summary">Error Details</p>
+              <div className="error__stack">
+                <p className="error__message">{errorMessage}</p>
+                {componentStack && (
+                  <pre className="error__trace">{componentStack}</pre>
+                )}
+              </div>
+            </div>
 
             <div className="error__actions">
               <button
+                type="button"
                 className="error__btn error__btn--primary"
                 onClick={this.handleReset}
               >
                 Go Back Home
               </button>
               <button
+                type="button"
                 className="error__btn error__btn--secondary"
-                onClick={() => window.location.reload()}
+                onClick={this.handleReload}
               >
                 Refresh Page
               </button>

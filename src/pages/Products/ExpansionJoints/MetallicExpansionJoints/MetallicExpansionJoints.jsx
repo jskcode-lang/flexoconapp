@@ -28,19 +28,18 @@ import {
   FaOilCan,
   FaWater,
   FaSlidersH,
+  FaAward,
 } from "react-icons/fa";
 import "./MetallicExpansionJoints.css";
 
-const BASE = import.meta.env.BASE_URL || "/flexoconapp";
-// ── InView Hook ───────────────────────────────────────────────
+const BASE = import.meta.env.BASE_URL || "/flexiconapp";
+
 const useInView = (options = {}) => {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
-
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -50,18 +49,14 @@ const useInView = (options = {}) => {
       },
       { threshold: 0.12, ...options },
     );
-
     observer.observe(el);
     return () => observer.disconnect();
   });
-
   return [ref, isVisible];
 };
 
-// ── FadeIn ────────────────────────────────────────────────────
 const FadeIn = ({ children, direction = "up", delay = 0, className = "" }) => {
   const [ref, isVisible] = useInView();
-
   const dirs = {
     up: "mej__fade--up",
     down: "mej__fade--down",
@@ -69,13 +64,10 @@ const FadeIn = ({ children, direction = "up", delay = 0, className = "" }) => {
     right: "mej__fade--right",
     none: "mej__fade--none",
   };
-
   return (
     <div
       ref={ref}
-      className={`mej__fade ${dirs[direction]} ${
-        isVisible ? "mej__fade--visible" : ""
-      } ${className}`}
+      className={`mej__fade ${dirs[direction]} ${isVisible ? "mej__fade--visible" : ""} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
@@ -83,10 +75,8 @@ const FadeIn = ({ children, direction = "up", delay = 0, className = "" }) => {
   );
 };
 
-// ── Image Constants ───────────────────────────────────────────
-const HERO_IMAGE = BASE + "assets/img_2.png";
+const HERO_IMAGE = BASE + "assets/metallic_expansion_joints_bellows.png";
 
-// ── Data ──────────────────────────────────────────────────────
 const highlights = [
   {
     icon: <FaGlobeAmericas />,
@@ -289,24 +279,14 @@ const whyChooseUs = [
 ];
 
 const galleryImages = [
-  {
-    src: BASE + "assets/img_1.png",
-    title: "Single Bellows Expansion Joint",
-  },
-  {
-    src: BASE + "assets/img_2.png",
-    title: "Universal Expansion Joint",
-  },
-  {
-    src: BASE + "assets/img_3.png",
-    title: "Tied Expansion Joint Assembly",
-  },
-  { src: BASE + "assets/img_4.png", title: "Hinged Expansion Joint" },
-  { src: BASE + "assets/img_5.png", title: "Gimbal Expansion Joint" },
-  { src: BASE + "assets/img_7.png", title: "Pressure Balanced Joint" },
+  { src: BASE + "/assets/img_1.png", title: "Single Bellows Expansion Joint" },
+  { src: BASE + "/assets/img_2.png", title: "Universal Expansion Joint" },
+  { src: BASE + "/assets/img_3.png", title: "Tied Expansion Joint Assembly" },
+  { src: BASE + "/assets/img_4.png", title: "Hinged Expansion Joint" },
+  { src: BASE + "/assets/img_5.png", title: "Gimbal Expansion Joint" },
+  { src: BASE + "/assets/img_7.png", title: "Pressure Balanced Joint" },
 ];
 
-// ── Component ─────────────────────────────────────────────────
 const MetallicExpansionJoints = () => {
   const [lightbox, setLightbox] = useState({ open: false, index: 0 });
 
@@ -338,75 +318,121 @@ const MetallicExpansionJoints = () => {
 
   return (
     <div className="mej">
-      {/* ═══════════════════════════════════════════════════════
-          HERO
-          ═══════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════
+          HERO — Two Columns + Right Visual
+          ═══════════════════════════════ */}
       <section className="mej__hero">
-        <div className="mej__hero-bg" />
-        <div className="mej__hero-particles">
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
+        <div
+          className="mej__hero-background"
+          style={{
+            backgroundImage: `url("${BASE}/assets/images/pbtc/pbtc-hero.jpg")`,
+          }}
+        />
+        <div className="mej__hero-overlay" />
 
-        <div className="mej__hero-wrapper">
-          <div className="mej__hero-text">
-            <div className="mej__breadcrumb mej__hanim mej__hanim--1">
-              <Link to="/products">Products</Link>
-              <FaChevronRight />
-              <Link to="/products">Expansion Joints</Link>
-              <FaChevronRight />
-              <span>Metallic</span>
-            </div>
-
-            <h1 className="mej__hero-title mej__hanim mej__hanim--2">
-              Metallic
-              <br />
-              <span className="mej__hero-highlight">Expansion Joints</span>
-            </h1>
-
-            <p className="mej__hero-desc mej__hanim mej__hanim--3">
-              Manufactured as per{" "}
-              <strong>EJMA (Expansion Joint Manufacturers Association)</strong>{" "}
-              standard. Made from Cold Rolled Austenitic Stainless Steel{" "}
-              <strong>304, 316 &amp; 321</strong> — suitable for higher
-              temperature as well as higher pressure applications.
-            </p>
-
-            <div className="mej__hero-actions mej__hanim mej__hanim--4">
-              <Link to="/contact" className="mej__btn mej__btn--primary">
-                <FaPhoneAlt />
-                Get a Quote
-              </Link>
-              <a
-                href="/assets/brochure/brochure.pdf"
-                download
-                className="mej__btn mej__btn--outline"
+        <div className="mej__hero-container">
+          <div className="mej__hero-grid">
+            {/* Left content */}
+            <div className="mej__hero-content">
+              <nav
+                className="mej__breadcrumb mej__hero-animate mej__hero-animate--1"
+                aria-label="Breadcrumb"
               >
-                <FaFileDownload />
-                Brochure
-              </a>
-            </div>
-          </div>
+                <Link to="/products">Products</Link>
+                <FaChevronRight />
+                <Link to="/products">Expansion Joints</Link>
+                <FaChevronRight />
+                <span>Metallic</span>
+              </nav>
 
-          <div className="mej__hero-image mej__hanim mej__hanim--5">
-            <div className="mej__hero-img-wrap">
-              <img
-                src={HERO_IMAGE}
-                alt="Metallic Expansion Joint"
-                loading="eager"
-              />
-              <div className="mej__hero-img-glow" />
+              <span className="mej__hero-eyebrow mej__hero-animate mej__hero-animate--2">
+                EJMA Standard Manufacturing
+              </span>
+
+              <h1 className="mej__hero-title mej__hero-animate mej__hero-animate--3">
+                Metallic
+                <span>Expansion Joints</span>
+              </h1>
+
+              <p className="mej__hero-description mej__hero-animate mej__hero-animate--4">
+                Manufactured as per{" "}
+                <strong>
+                  EJMA (Expansion Joint Manufacturers Association)
+                </strong>{" "}
+                standard. Made from Cold Rolled Austenitic Stainless Steel{" "}
+                <strong>304, 316 &amp; 321</strong> — suitable for higher
+                temperature as well as higher pressure applications.
+              </p>
+
+              <div className="mej__hero-actions mej__hero-animate mej__hero-animate--5">
+                <Link to="/contact" className="mej__btn mej__btn--primary">
+                  <FaPhoneAlt />
+                  Request a Quote
+                </Link>
+                <a
+                  href={BASE + "/assets/brochure/brochure.pdf"}
+                  download
+                  className="mej__btn mej__btn--outline"
+                >
+                  <FaFileDownload />
+                  Download Brochure
+                </a>
+              </div>
+
+              <div className="mej__hero-chips mej__hero-animate mej__hero-animate--6">
+                <div className="mej__hero-chip">
+                  <FaAtom /> SS 304 / 316 / 321
+                </div>
+                <div className="mej__hero-chip">
+                  <FaThermometerHalf /> Up to 1100°C
+                </div>
+                <div className="mej__hero-chip">
+                  <FaCompressArrowsAlt /> Multi-Directional
+                </div>
+              </div>
+            </div>
+
+            {/* Right visual stage */}
+            <div className="mej__hero-visual mej__hero-animate mej__hero-animate--visual">
+              <div className="mej__hero-stage">
+                <div className="mej__hero-glow-ring" />
+                <div className="mej__hero-orbit-ring" />
+                <div className="mej__hero-image-wrap">
+                  <img
+                    src={HERO_IMAGE}
+                    alt="Metallic Expansion Joint"
+                    className="mej__hero-product-img"
+                  />
+                </div>
+
+                <div className="mej__hero-badge mej__hero-badge--top">
+                  <div className="mej__hero-badge-icon">
+                    <FaCog />
+                  </div>
+                  <div className="mej__hero-badge-text">
+                    <strong>EJMA Standard</strong>
+                    <small>Certified Manufacturing</small>
+                  </div>
+                </div>
+
+                <div className="mej__hero-badge mej__hero-badge--bottom">
+                  <div className="mej__hero-badge-icon">
+                    <FaShieldAlt />
+                  </div>
+                  <div className="mej__hero-badge-text">
+                    <strong>SS 304 / 316 / 321</strong>
+                    <small>Cold Rolled Austenitic Steel</small>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          HIGHLIGHTS
-          ═══════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════
+          HIGHLIGHTS — 4 Columns
+          ═══════════════════════════════ */}
       <section className="mej__highlights">
         <div className="mej__container">
           <div className="mej__highlights-grid">
@@ -425,19 +451,19 @@ const MetallicExpansionJoints = () => {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          INTRO
-          ═══════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════
+          INTRO — Left Text / Right Stats
+          ═══════════════════════════════ */}
       <section className="mej__intro">
         <div className="mej__container">
-          <div className="mej__intro-grid">
-            <FadeIn direction="left">
+          <div className="mej__intro-row">
+            <FadeIn direction="left" className="mej__intro-content-wrap">
               <div className="mej__intro-content">
-                <span className="mej__tag">About the Product</span>
-                <h2 className="mej__title">
+                <span className="mej__section-tag">About the Product</span>
+                <h2 className="mej__section-title">
                   What Are Metallic Expansion Joints?
                 </h2>
-                <p className="mej__text">
+                <p className="mej__paragraph">
                   Metallic Expansion Joints are manufactured as per{" "}
                   <strong>
                     EJMA (Expansion Joint Manufacturers Association)
@@ -449,22 +475,21 @@ const MetallicExpansionJoints = () => {
                   material and are suitable for higher temperature as well as
                   higher pressure applications.
                 </p>
-                <p className="mej__text">
+                <p className="mej__paragraph">
                   Any size and configuration can be manufactured as per customer
                   requirements. The bellows element — the flexible core of the
                   expansion joint — is formed by hydraulic or mechanical
                   cold-rolling process, ensuring precise convolution geometry,
                   consistent wall thickness, and excellent fatigue life.
                 </p>
-                <p className="mej__text">
+                <p className="mej__paragraph">
                   They are critical components in piping systems where thermal
                   expansion, equipment vibration, or mechanical movement must be
                   safely absorbed while maintaining system integrity and
                   leak-tight performance.
                 </p>
-
-                <div className="mej__intro-quote">
-                  <FaQuoteLeft className="mej__quote-icon" />
+                <div className="mej__quote">
+                  <FaQuoteLeft />
                   <p>
                     Our metallic expansion joints are designed as per EJMA
                     standards using cold rolled SS 304, 316 &amp; 321 —
@@ -475,13 +500,17 @@ const MetallicExpansionJoints = () => {
               </div>
             </FadeIn>
 
-            <FadeIn direction="right" delay={150}>
+            <FadeIn
+              direction="right"
+              delay={130}
+              className="mej__intro-stats-wrap"
+            >
               <div className="mej__intro-stats">
                 {[
                   { num: "1100°C", label: "Max Temperature" },
                   { num: "100", label: "kg/cm² Pressure" },
-                  { num: "3000mm", label: "Max Size Available" },
-                  { num: "500+", label: "Installations Done" },
+                  { num: "3000mm", label: "Max Size" },
+                  { num: "500+", label: "Installations" },
                 ].map((stat, i) => (
                   <div className="mej__intro-stat" key={i}>
                     <span className="mej__intro-stat-num">{stat.num}</span>
@@ -494,16 +523,16 @@ const MetallicExpansionJoints = () => {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          FEATURES
-          ═══════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════
+          FEATURES — 3 Columns
+          ═══════════════════════════════ */}
       <section className="mej__features">
         <div className="mej__container">
           <FadeIn direction="up">
-            <div className="mej__section-head">
-              <span className="mej__tag">Why Choose Us</span>
-              <h2 className="mej__title">Key Features &amp; Benefits</h2>
-              <p className="mej__subtitle">
+            <div className="mej__section-heading">
+              <span className="mej__section-tag">Key Advantages</span>
+              <h2 className="mej__section-title">Features &amp; Benefits</h2>
+              <p className="mej__section-subtitle">
                 Precision-engineered as per EJMA standards for extreme
                 industrial conditions
               </p>
@@ -512,64 +541,70 @@ const MetallicExpansionJoints = () => {
 
           <div className="mej__features-grid">
             {features.map((f, i) => (
-              <FadeIn key={i} direction="up" delay={i * 100}>
-                <div className="mej__feature-card">
+              <FadeIn key={i} direction="up" delay={i * 70}>
+                <article className="mej__feature-card">
                   <div className="mej__feature-icon">{f.icon}</div>
-                  <h3 className="mej__feature-title">{f.title}</h3>
-                  <p className="mej__feature-text">{f.text}</p>
-                  <div className="mej__feature-num">
-                    {String(i + 1).padStart(2, "0")}
+                  <div className="mej__feature-body">
+                    <h3>{f.title}</h3>
+                    <p>{f.text}</p>
                   </div>
-                </div>
+                  <span className="mej__feature-index">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </article>
               </FadeIn>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          TYPES
-          ═══════════════════════════════════════════════════════ */}
-      <section className="mej__types">
+      {/* ═══════════════════════════════
+          TYPES / RANGE — 2 Columns
+          ═══════════════════════════════ */}
+      <section className="mej__range">
         <div className="mej__container">
           <FadeIn direction="up">
-            <div className="mej__section-head">
-              <span className="mej__tag">Product Range</span>
-              <h2 className="mej__title">Types of Metallic Expansion Joints</h2>
-              <p className="mej__subtitle">
+            <div className="mej__section-heading">
+              <span className="mej__section-tag">Product Range</span>
+              <h2 className="mej__section-title">
+                Types of Metallic Expansion Joints
+              </h2>
+              <p className="mej__section-subtitle">
                 Available in various configurations as per EJMA guidelines and
                 customer requirements
               </p>
             </div>
           </FadeIn>
 
-          <div className="mej__types-grid">
+          <div className="mej__range-grid">
             {types.map((t, i) => (
-              <FadeIn key={i} direction="up" delay={i * 100}>
-                <div className="mej__type-card">
-                  <div className="mej__type-icon">{t.icon}</div>
-                  <h3 className="mej__type-title">{t.name}</h3>
-                  <p className="mej__type-text">{t.desc}</p>
-                  <div className="mej__type-num">
-                    {String(i + 1).padStart(2, "0")}
+              <FadeIn key={i} direction="up" delay={i * 90}>
+                <article className="mej__range-card">
+                  <div className="mej__range-top">
+                    <span className="mej__range-number">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="mej__range-tag">Type {i + 1}</span>
                   </div>
-                </div>
+                  <h3>{t.name}</h3>
+                  <p>{t.desc}</p>
+                </article>
               </FadeIn>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          MATERIALS
-          ═══════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════
+          MATERIALS — 3 Columns
+          ═══════════════════════════════ */}
       <section className="mej__materials">
         <div className="mej__container">
           <FadeIn direction="up">
-            <div className="mej__section-head">
-              <span className="mej__tag">Construction Materials</span>
-              <h2 className="mej__title">Bellows Material Grades</h2>
-              <p className="mej__subtitle">
+            <div className="mej__section-heading">
+              <span className="mej__section-tag">Construction Materials</span>
+              <h2 className="mej__section-title">Bellows Material Grades</h2>
+              <p className="mej__section-subtitle">
                 Cold rolled from premium austenitic stainless steel and high
                 performance alloys
               </p>
@@ -579,40 +614,51 @@ const MetallicExpansionJoints = () => {
           <div className="mej__materials-grid">
             {materials.map((m, i) => (
               <FadeIn key={i} direction="up" delay={i * 90}>
-                <div className="mej__material-card">
+                <article className="mej__material-card">
                   <div className="mej__material-header">
                     <h3 className="mej__material-name">{m.name}</h3>
-                    <span className="mej__material-temp">{m.temp}</span>
+                    <span className="mej__material-tag">{m.temp}</span>
                   </div>
                   <p className="mej__material-desc">{m.desc}</p>
-                  <div className="mej__material-num">
+                  <span className="mej__material-num">
                     {String(i + 1).padStart(2, "0")}
-                  </div>
-                </div>
+                  </span>
+                </article>
               </FadeIn>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
+      {/* ═══════════════════════════════
           SPECIFICATIONS
-          ═══════════════════════════════════════════════════════ */}
-      <section className="mej__specs">
+          ═══════════════════════════════ */}
+      <section className="mej__specifications">
         <div className="mej__container">
-          <div className="mej__specs-grid">
-            <FadeIn direction="left">
-              <div className="mej__specs-info">
-                <span className="mej__tag">Technical Data</span>
-                <h2 className="mej__title">Technical Specifications</h2>
-                <p className="mej__text">
-                  Our metallic expansion joints are designed and manufactured as
-                  per <strong>EJMA</strong> standards using cold rolled
-                  austenitic stainless steel. Every joint undergoes rigorous
-                  testing to ensure leak-tight performance.
-                </p>
+          <FadeIn direction="up">
+            <div className="mej__section-heading">
+              <span className="mej__section-tag">Engineering Data</span>
+              <h2 className="mej__section-title">Technical Specifications</h2>
+              <p className="mej__section-subtitle">
+                Designed and manufactured as per EJMA standards using cold
+                rolled SS grades
+              </p>
+            </div>
+          </FadeIn>
 
-                <div className="mej__specs-highlights">
+          <div className="mej__spec-row">
+            <FadeIn direction="left">
+              <div className="mej__spec-intro">
+                <h3 className="mej__spec-intro-title">
+                  Quality &amp; Standards
+                </h3>
+                <p className="mej__paragraph">
+                  Every joint is engineered to meet the rigorous demands of{" "}
+                  <strong>EJMA</strong> guidelines. Cold rolled bellows ensure
+                  precise geometry, consistent fatigue life, and reliable
+                  performance across extreme thermal and mechanical cycles.
+                </p>
+                <div className="mej__spec-highlights">
                   {[
                     {
                       icon: <FaClipboardCheck />,
@@ -624,15 +670,15 @@ const MetallicExpansionJoints = () => {
                     },
                     {
                       icon: <FaBoxOpen />,
-                      text: "Flanged, welded, threaded end connections",
+                      text: "Flanged, welded, threaded, grooved connections",
                     },
                     {
                       icon: <FaWrench />,
-                      text: "Hydrostatic, pneumatic & leak testing",
+                      text: "Hydrostatic, pneumatic & helium leak testing",
                     },
                   ].map((h, i) => (
-                    <div className="mej__specs-hl" key={i}>
-                      <div className="mej__specs-hl-icon">{h.icon}</div>
+                    <div className="mej__spec-hl" key={i}>
+                      <span className="mej__spec-hl-icon">{h.icon}</span>
                       <span>{h.text}</span>
                     </div>
                   ))}
@@ -641,12 +687,12 @@ const MetallicExpansionJoints = () => {
             </FadeIn>
 
             <FadeIn direction="right" delay={150}>
-              <div className="mej__specs-table-wrap">
-                <table className="mej__specs-table">
+              <div className="mej__spec-table-wrap">
+                <table className="mej__spec-table">
                   <thead>
                     <tr>
                       <th>Parameter</th>
-                      <th>Value</th>
+                      <th>Specification</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -664,16 +710,16 @@ const MetallicExpansionJoints = () => {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          APPLICATIONS
-          ═══════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════
+          APPLICATIONS — 4 Columns
+          ═══════════════════════════════ */}
       <section className="mej__applications">
         <div className="mej__container">
           <FadeIn direction="up">
-            <div className="mej__section-head">
-              <span className="mej__tag">Industries We Serve</span>
-              <h2 className="mej__title">Applications</h2>
-              <p className="mej__subtitle">
+            <div className="mej__section-heading">
+              <span className="mej__section-tag">Industries We Serve</span>
+              <h2 className="mej__section-title">Applications</h2>
+              <p className="mej__section-subtitle">
                 Critical piping expansion solutions trusted across industries
                 worldwide
               </p>
@@ -682,41 +728,48 @@ const MetallicExpansionJoints = () => {
 
           <div className="mej__app-grid">
             {applications.map((app, i) => (
-              <FadeIn key={i} direction="up" delay={i * 80}>
-                <div className="mej__app-card">
+              <FadeIn key={i} direction="up" delay={i * 60}>
+                <article className="mej__app-card">
                   <div className="mej__app-icon">{app.icon}</div>
                   <div>
                     <h3 className="mej__app-title">{app.title}</h3>
                     <p className="mej__app-desc">{app.desc}</p>
                   </div>
-                </div>
+                </article>
               </FadeIn>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
+      {/* ═══════════════════════════════
           WHY CHOOSE US
-          ═══════════════════════════════════════════════════════ */}
+          ═══════════════════════════════ */}
       <section className="mej__why">
         <div className="mej__container">
-          <div className="mej__why-grid">
+          <div className="mej__why-row">
             <FadeIn direction="left">
-              <div className="mej__why-content">
-                <span className="mej__tag">Our Strengths</span>
-                <h2 className="mej__title">Why Choose Flexocon?</h2>
-                <p className="mej__text">
+              <div className="mej__why-intro">
+                <span className="mej__section-tag">Our Edge</span>
+                <h2 className="mej__section-title">Why Choose Flexocon?</h2>
+                <p className="mej__paragraph">
                   With over 25 years of manufacturing experience and 500+
                   successful installations, Flexocon Engineers Pvt. Ltd. is your
                   trusted partner for EJMA standard metallic expansion joints
                   made from premium cold rolled austenitic stainless steel.
                 </p>
+                <div className="mej__why-badge">
+                  <FaAward className="mej__why-badge-icon" />
+                  <div>
+                    <strong>25+</strong>
+                    <span>Years of Excellence</span>
+                  </div>
+                </div>
               </div>
             </FadeIn>
 
             <FadeIn direction="right" delay={150}>
-              <div className="mej__why-list">
+              <div className="mej__why-items">
                 {whyChooseUs.map((item, i) => (
                   <FadeIn key={i} direction="right" delay={i * 60 + 200}>
                     <div className="mej__why-item">
@@ -731,16 +784,16 @@ const MetallicExpansionJoints = () => {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
+      {/* ═══════════════════════════════
           GALLERY
-          ═══════════════════════════════════════════════════════ */}
+          ═══════════════════════════════ */}
       <section className="mej__gallery">
         <div className="mej__container">
           <FadeIn direction="up">
-            <div className="mej__section-head">
-              <span className="mej__tag">Product Gallery</span>
-              <h2 className="mej__title">Our Products in Action</h2>
-              <p className="mej__subtitle">
+            <div className="mej__section-heading">
+              <span className="mej__section-tag">Product Gallery</span>
+              <h2 className="mej__section-title">Our Products in Action</h2>
+              <p className="mej__section-subtitle">
                 EJMA standard metallic expansion joints for diverse piping
                 applications
               </p>
@@ -750,78 +803,79 @@ const MetallicExpansionJoints = () => {
           <div className="mej__gallery-grid">
             {galleryImages.map((img, i) => (
               <FadeIn key={i} direction="up" delay={i * 100}>
-                <div
-                  className="mej__gallery-item"
+                <button
+                  type="button"
+                  className="mej__gallery-card"
                   onClick={() => setLightbox({ open: true, index: i })}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter")
-                      setLightbox({ open: true, index: i });
-                  }}
+                  aria-label={`Open image: ${img.title}`}
                 >
                   <img src={img.src} alt={img.title} loading="lazy" />
                   <div className="mej__gallery-overlay">
                     <FaSearchPlus />
                     <span>{img.title}</span>
                   </div>
-                </div>
+                </button>
               </FadeIn>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
+      {/* ═══════════════════════════════
           CTA
-          ═══════════════════════════════════════════════════════ */}
+          ═══════════════════════════════ */}
       <section className="mej__cta">
         <div className="mej__container">
           <FadeIn direction="up">
-            <div className="mej__cta-inner">
+            <div className="mej__cta-box">
+              <div className="mej__cta-icon">
+                <FaCog />
+              </div>
               <div className="mej__cta-text">
-                <h2 className="mej__cta-title">
-                  Need a Custom Metallic Expansion Joint?
-                </h2>
-                <p className="mej__cta-desc">
+                <span>Need a Custom Expansion Joint?</span>
+                <h2>Get Sizing &amp; Pricing Assistance</h2>
+                <p>
                   Our engineering team designs and manufactures custom metallic
                   expansion joints as per EJMA standards — any size,
-                  configuration, and material grade per your requirements.
+                  configuration, and material grade.
                 </p>
               </div>
-              <div className="mej__cta-actions">
-                <Link to="/contact" className="mej__btn mej__btn--white">
-                  <FaPhoneAlt />
-                  Contact Us
-                  <FaArrowRight className="mej__btn-arrow" />
-                </Link>
-              </div>
+              <a href="/contact" className="mej__btn mej__btn--primary">
+                <FaPhoneAlt />
+                Contact Us
+                <FaArrowRight />
+              </a>
             </div>
           </FadeIn>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
+      {/* ═══════════════════════════════
           LIGHTBOX
-          ═══════════════════════════════════════════════════════ */}
+          ═══════════════════════════════ */}
       {lightbox.open && (
         <div
           className="mej__lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Product image gallery"
           onClick={() => setLightbox({ open: false, index: 0 })}
         >
           <div
-            className="mej__lightbox-content"
+            className="mej__lightbox-inner"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              type="button"
               className="mej__lightbox-close"
               onClick={() => setLightbox({ open: false, index: 0 })}
-              aria-label="Close"
+              aria-label="Close image"
             >
               <FaTimes />
             </button>
 
             <button
+              type="button"
               className="mej__lightbox-nav mej__lightbox-nav--prev"
               onClick={() =>
                 setLightbox((p) => ({
@@ -830,18 +884,19 @@ const MetallicExpansionJoints = () => {
                     (p.index - 1 + galleryImages.length) % galleryImages.length,
                 }))
               }
-              aria-label="Previous"
+              aria-label="Previous image"
             >
-              ‹
+              &#8249;
             </button>
 
             <img
               src={galleryImages[lightbox.index].src}
               alt={galleryImages[lightbox.index].title}
-              className="mej__lightbox-image"
+              className="mej__lightbox-img"
             />
 
             <button
+              type="button"
               className="mej__lightbox-nav mej__lightbox-nav--next"
               onClick={() =>
                 setLightbox((p) => ({
@@ -849,21 +904,22 @@ const MetallicExpansionJoints = () => {
                   index: (p.index + 1) % galleryImages.length,
                 }))
               }
-              aria-label="Next"
+              aria-label="Next image"
             >
-              ›
+              &#8250;
             </button>
 
             <div className="mej__lightbox-caption">
-              <span>{galleryImages[lightbox.index].title}</span>
-              <span className="mej__lightbox-counter">
+              <strong>{galleryImages[lightbox.index].title}</strong>
+              <span>
                 {lightbox.index + 1} / {galleryImages.length}
               </span>
             </div>
           </div>
-          <Footer />
         </div>
       )}
+
+      <Footer />
     </div>
   );
 };
