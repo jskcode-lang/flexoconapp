@@ -85,7 +85,7 @@ const FadeIn = ({ children, direction = "up", delay = 0, className = "" }) => {
 };
 
 // ── Constants ─────────────────────────────────────────────────
-const HERO_IMAGE = BASE + "/assets/img_3.png";
+const HERO_IMAGE = BASE + "assets/rubber_erxpansion.png";
 
 // ── Data ──────────────────────────────────────────────────────
 const highlights = [
